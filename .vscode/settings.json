@@ -1,5 +1,8 @@
 {
     "gitdoc.enabled": true,
     "gitdoc.autoPush": "onCommit",
-    "gitdoc.commitValidationLevel": "none"
+    "gitdoc.commitValidationLevel": "none",
+    "terminal.integrated.env.windows": {
+        "PATH": "D:\\w64devkit\\bin;${env:PATH}"
+    }
 }

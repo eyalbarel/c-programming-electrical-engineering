@@ -3,8 +3,8 @@
     "tasks": [
         {
             "label": "C: gcc build active file",
-            "type": "shell",
-            "command": "gcc",
+            "type": "process",
+            "command": "D:\\w64devkit\\bin\\gcc.exe",
             "args": [
                 "-Wall",
                 "-Wextra",
@@ -14,7 +14,10 @@
                 "${fileDirname}\\${fileBasenameNoExtension}.exe"
             ],
             "options": {
-                "cwd": "${fileDirname}"
+                "cwd": "${fileDirname}",
+                "env": {
+                    "PATH": "D:\\w64devkit\\bin;${env:PATH}"
+                }
             },
             "problemMatcher": [
                 "$gcc"
