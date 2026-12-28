@@ -1,6 +1,6 @@
 # C Programming - Electrical Practical Engineering
 
-Repository: [`mr3x-3x/c-programming-electrical-engineering`](https://github.com/mr3x-3x/c-programming-electrical-engineering)
+Repository: [`eyalbarel/c-programming-electrical-engineering`](https://github.com/eyalbarel/c-programming-electrical-engineering)
 
 A ready-to-run VS Code C programming workspace containing course exercises, lab experiments, and simulations for the Electrical Practical Engineering C programming course.
 
