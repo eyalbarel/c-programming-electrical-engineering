@@ -12,8 +12,8 @@ Quick-reference index of all reusable helper functions extracted from course `.c
 - [04 — Conditions and Decisions](04_Conditions_and_Decisions/FUNCTIONS.md) (4 entries)
 - [05 — Advanced Decisions and Testing](05_Advanced_Decisions_and_Testing/FUNCTIONS.md) (4 entries)
 - [06 — Loops](06_Loops/FUNCTIONS.md) (5 entries)
-- [07 — Functions](07_Functions/FUNCTIONS.md) (5 entries)
-- [08 — Arrays and Strings](08_Arrays_and_Strings/FUNCTIONS.md) (16 entries — 12 extracted, 4 templates)
+- [07 — Functions](07_Functions/FUNCTIONS.md) (40 entries — 35 extracted, 5 templates)
+- [08 — Arrays and Strings](08_Arrays_and_Strings/FUNCTIONS.md) (41 entries — 37 extracted, 4 templates)
 - [09 — 2D Arrays](09_2D_Arrays/FUNCTIONS.md) (7 entries — 3 extracted, 4 templates)
 - [10 — Sorting and Efficiency](10_Sorting_and_Efficiency/FUNCTIONS.md) (5 entries)
 - [11 — String and Char Libraries](11_String_and_Char_Libraries/FUNCTIONS.md) (8 entries)
@@ -60,6 +60,41 @@ Quick-reference index of all reusable helper functions extracted from course `.c
 | [06_Loops](06_Loops/FUNCTIONS.md) | `int sum_even_to_n(unsigned int n)` | Sum even integers from `2` to `n` | Chapter Template |
 | [06_Loops](06_Loops/FUNCTIONS.md) | `void print_multiplication_table(unsigned int n)` | Print `1..10` multiplication table for `n` | Chapter Template |
 | [06_Loops](06_Loops/FUNCTIONS.md) | `unsigned long long factorial_iter(unsigned int n)` | Iterative factorial `n!` | Chapter Template |
+| [07_Functions](07_Functions/FUNCTIONS.md) | `int limit(int value, int high)` | Clamps `value` down to at most `high` | `07_Functions/q01.c` |
+| [07_Functions](07_Functions/FUNCTIONS.md) | `int triple(int x)` | Returns three times `x` (`x * 3`) | `07_Functions/q02.c` |
+| [07_Functions](07_Functions/FUNCTIONS.md) | `int square(int value)` | Returns the square of `value` (`value * value`) | `07_Functions/q03.c` |
+| [07_Functions](07_Functions/FUNCTIONS.md) | `void print_separator(void)` | Prints a 20-dash separator line | `07_Functions/q04.c` |
+| [07_Functions](07_Functions/FUNCTIONS.md) | `double average(int a, int b)` | Returns the floating-point mean of two integers without integer truncation | `07_Functions/q07.c`, `07_Functions/q08.c` |
+| [07_Functions](07_Functions/FUNCTIONS.md) | `int is_valid_adc(int value)` | Checks whether a 10-bit ADC reading is within `[0, 1023]` | `07_Functions/q09.c` |
+| [07_Functions](07_Functions/FUNCTIONS.md) | `int in_range_10_to_20(int value)` | Checks whether `value` lies in `[10, 20]` inclusive | `07_Functions/q10.c` |
+| [07_Functions](07_Functions/FUNCTIONS.md) | `int is_temperature_safe(int temperature_c)` | Checks whether temperature in Celsius is at most `45` | `07_Functions/q11.c` |
+| [07_Functions](07_Functions/FUNCTIONS.md) | `int sign(int x)` | Returns the sign of `x` using early returns | `07_Functions/q12.c` |
+| [07_Functions](07_Functions/FUNCTIONS.md) | `int clamp(int value, int low, int high)` | Restricts `value` to the inclusive interval `[low, high]` | `07_Functions/q13.c`, `07_Functions/q18.c` |
+| [07_Functions](07_Functions/FUNCTIONS.md) | `int absolute_value(int x)` | Computes `|x|` without `<stdlib.h>` (note: `INT_MIN` overflows signed `int`) | `07_Functions/q15.c` |
+| [07_Functions](07_Functions/FUNCTIONS.md) | `int min3(int a, int b, int c)` | Returns the smallest of three integers | `07_Functions/q16.c` |
+| [07_Functions](07_Functions/FUNCTIONS.md) | `int is_even(int x)` | Tests whether an integer is even | `07_Functions/q17.c` |
+| [07_Functions](07_Functions/FUNCTIONS.md) | `double celsius_to_fahrenheit(double celsius)` | Converts a temperature from Celsius to Fahrenheit | `07_Functions/q19.c` |
+| [07_Functions](07_Functions/FUNCTIONS.md) | `int digit_count(int n)` | Counts the decimal digits of a non-negative integer (`0` returns `1`) | `07_Functions/q20.c` |
+| [07_Functions](07_Functions/FUNCTIONS.md) | `int digit_sum(int n)` | Sums the decimal digits of a non-negative integer | `07_Functions/q21.c` |
+| [07_Functions](07_Functions/FUNCTIONS.md) | `int is_prime(int n)` | Overflow-safe primality test using `i <= n / i` | `07_Functions/q22.c` |
+| [07_Functions](07_Functions/FUNCTIONS.md) | `int gcd(int a, int b)` | Computes the greatest common divisor using Euclid's algorithm | `07_Functions/q23.c` |
+| [07_Functions](07_Functions/FUNCTIONS.md) | `int power_int(int base, int exponent)` | Computes `base^exponent` iteratively for non-negative `exponent` | `07_Functions/q24.c` |
+| [07_Functions](07_Functions/FUNCTIONS.md) | `int is_voltage_safe(int voltage_mv)` | Checks whether battery voltage is within `12000..14500` mV inclusive | `07_Functions/q25.c`, `07_Functions/q30.c` |
+| [07_Functions](07_Functions/FUNCTIONS.md) | `int charge_current_ma(int voltage_mv)` | Returns charge current (`2000`, `1000`, or `0` mA) by voltage, or `-1` if negative | `07_Functions/q26.c`, `07_Functions/q30.c` |
+| [07_Functions](07_Functions/FUNCTIONS.md) | `int is_valid_triangle(int a, int b, int c)` | Overflow-safe triangle inequality check using subtraction form | `07_Functions/q27.c` |
+| [07_Functions](07_Functions/FUNCTIONS.md) | `void print_triangle_type(int a, int b, int c)` | Prints `INVALID`, `EQUILATERAL`, `ISOSCELES`, or `SCALENE` | `07_Functions/q27.c` |
+| [07_Functions](07_Functions/FUNCTIONS.md) | `double calibrate_sensor(double raw, double offset, double numerator, double denominator)` | Applies linear offset and scale factor `(raw + offset) * numerator / denominator` | `07_Functions/q28.c` |
+| [07_Functions](07_Functions/FUNCTIONS.md) | `double add(double a, double b)` | Returns the sum `a + b` for the menu calculator | `07_Functions/q29.c` |
+| [07_Functions](07_Functions/FUNCTIONS.md) | `double subtract(double a, double b)` | Returns the difference `a - b` for the menu calculator | `07_Functions/q29.c` |
+| [07_Functions](07_Functions/FUNCTIONS.md) | `double multiply(double a, double b)` | Returns the product `a * b` for the menu calculator | `07_Functions/q29.c` |
+| [07_Functions](07_Functions/FUNCTIONS.md) | `double divide(double a, double b)` | Returns the quotient `a / b` (caller must guard `b != 0`) | `07_Functions/q29.c` |
+| [07_Functions](07_Functions/FUNCTIONS.md) | `int twice(int value)` | Doubles a pass-by-value copy of `value` and returns it | `07_Functions/q31.c` |
+| [07_Functions](07_Functions/FUNCTIONS.md) | `int fan_level(int temperature_c)` | Maps temperature (`<30`, `30..39`, `>=40`) to fan level `0`, `1`, or `2` | `07_Functions/q35.c` |
+| [07_Functions](07_Functions/FUNCTIONS.md) | `void print_level(int level)` | Prints `OFF`, `LOW`, or `HIGH` for a fan level code | `07_Functions/q35.c` |
+| [07_Functions](07_Functions/FUNCTIONS.md) | `int in_range(int v, int low, int high)` | Checks whether `v` lies in `[low, high]` inclusive (repaired version) | `07_Functions/q36.c` |
+| [07_Functions](07_Functions/FUNCTIONS.md) | `int debounced(int raw)` | `static`-state button debouncer that returns `1` after 3 consecutive `1`s (capped at 3) | `07_Functions/q37.c` |
+| [07_Functions](07_Functions/FUNCTIONS.md) | `int add_water(int amount)` | Adds up to `amount` litres into a capped 200 L `static` tank and returns litres added | `07_Functions/q39.c` |
+| [07_Functions](07_Functions/FUNCTIONS.md) | `int get_water(void)` | Returns the current water level stored in the file-scope `static` tank state | `07_Functions/q39.c` |
 | [07_Functions](07_Functions/FUNCTIONS.md) | `void swap_ints(int *a, int *b)` | Swap two integers via pointers | Chapter Template |
 | [07_Functions](07_Functions/FUNCTIONS.md) | `int is_prime(int n)` | Check if integer `n` is prime | Chapter Template |
 | [07_Functions](07_Functions/FUNCTIONS.md) | `int gcd(int a, int b)` | Greatest common divisor (Euclid's algorithm) | Chapter Template |
@@ -77,6 +112,31 @@ Quick-reference index of all reusable helper functions extracted from course `.c
 | [08_Arrays_and_Strings](08_Arrays_and_Strings/FUNCTIONS.md) | `int array_range(int data[], int s, int e)` | Print array elements from index `s` to `e` | `08_Arrays_and_Strings/37.c` |
 | [08_Arrays_and_Strings](08_Arrays_and_Strings/FUNCTIONS.md) | `int skip_ind(int data[])` | Print even-indexed elements (`0, 2, 4, 6, 8`) | `08_Arrays_and_Strings/38.c` |
 | [08_Arrays_and_Strings](08_Arrays_and_Strings/FUNCTIONS.md) | `int check(int data[])` | Bubble-sort 8 integers ascending and print | `08_Arrays_and_Strings/46.c` |
+| [08_Arrays_and_Strings](08_Arrays_and_Strings/FUNCTIONS.md) | `int read_array(int arr[], int size)` | Reads `size` integers via `scanf`, returning `1` on success or `0` on failure | `08_Arrays_and_Strings/` (14 files: `q15.c`, `q16.c`, `q24.c`, ... `q58.c`) |
+| [08_Arrays_and_Strings](08_Arrays_and_Strings/FUNCTIONS.md) | `void print_array(const int arr[], int size)` | Prints `size` integers space-separated on one line with no trailing space | `08_Arrays_and_Strings/q15.c` |
+| [08_Arrays_and_Strings](08_Arrays_and_Strings/FUNCTIONS.md) | `int sum_array(const int arr[], int size)` | Returns the sum of all elements in an integer array | `08_Arrays_and_Strings/q16.c`, `08_Arrays_and_Strings/q28.c`, `08_Arrays_and_Strings/q29.c`, `08_Arrays_and_Strings/q58.c` |
+| [08_Arrays_and_Strings](08_Arrays_and_Strings/FUNCTIONS.md) | `int find_min(const int arr[], int size)` | Returns the minimum element of a non-empty array (seeded from `arr[0]`) | `08_Arrays_and_Strings/q08.c`, `08_Arrays_and_Strings/q13.c`, `08_Arrays_and_Strings/q28.c`, `08_Arrays_and_Strings/q29.c`, `08_Arrays_and_Strings/q58.c` |
+| [08_Arrays_and_Strings](08_Arrays_and_Strings/FUNCTIONS.md) | `int find_max(const int arr[], int size)` | Returns the maximum element of a non-empty array (seeded from `arr[0]`) | `08_Arrays_and_Strings/q13.c`, `08_Arrays_and_Strings/q26.c`, `08_Arrays_and_Strings/q28.c`, `08_Arrays_and_Strings/q29.c`, `08_Arrays_and_Strings/q58.c` |
+| [08_Arrays_and_Strings](08_Arrays_and_Strings/FUNCTIONS.md) | `int count_occurrences(const int arr[], int size, int target)` | Counts how many elements in `arr` equal `target` | `08_Arrays_and_Strings/q09.c`, `08_Arrays_and_Strings/q13.c`, `08_Arrays_and_Strings/q28.c`, `08_Arrays_and_Strings/q29.c`, `08_Arrays_and_Strings/q58.c` |
+| [08_Arrays_and_Strings](08_Arrays_and_Strings/FUNCTIONS.md) | `int is_nondecreasing(const int arr[], int size)` | Returns `1` if every element is `>=` the previous element | `08_Arrays_and_Strings/q24.c` |
+| [08_Arrays_and_Strings](08_Arrays_and_Strings/FUNCTIONS.md) | `int longest_positive_run(const int arr[], int size)` | Returns the length of the longest consecutive run of values `> 0` | `08_Arrays_and_Strings/q25.c` |
+| [08_Arrays_and_Strings](08_Arrays_and_Strings/FUNCTIONS.md) | `int has_value_below(const int arr[], int size, int limit)` | Checks whether any element in `arr` is strictly less than `limit` (`INT_MIN`-safe guard) | `08_Arrays_and_Strings/q26.c` |
+| [08_Arrays_and_Strings](08_Arrays_and_Strings/FUNCTIONS.md) | `int find_max_below(const int arr[], int size, int limit)` | Returns the largest element strictly below `limit` (pair with `has_value_below`) | `08_Arrays_and_Strings/q26.c` |
+| [08_Arrays_and_Strings](08_Arrays_and_Strings/FUNCTIONS.md) | `int is_valid_adc(int value)` | Checks whether a sample lies in `[ADC_MIN, ADC_MAX]` (`0..1023`) | `08_Arrays_and_Strings/q27.c` |
+| [08_Arrays_and_Strings](08_Arrays_and_Strings/FUNCTIONS.md) | `int abs_value(int value)` | Returns `|value|` without `<stdlib.h>` (note: `INT_MIN` overflows signed `int`) | `08_Arrays_and_Strings/q33.c` |
+| [08_Arrays_and_Strings](08_Arrays_and_Strings/FUNCTIONS.md) | `int max_adjacent_change(const int arr[], int size)` | Computes the maximum absolute step between consecutive elements | `08_Arrays_and_Strings/q33.c` |
+| [08_Arrays_and_Strings](08_Arrays_and_Strings/FUNCTIONS.md) | `void print_moving_average_3(const int arr[], int size)` | Prints 3-sample moving averages with 1 decimal place | `08_Arrays_and_Strings/q35.c` |
+| [08_Arrays_and_Strings](08_Arrays_and_Strings/FUNCTIONS.md) | `int find_min_index(const int arr[], int size)` | Returns the first index of the minimum value in a non-empty array | `08_Arrays_and_Strings/q36.c` |
+| [08_Arrays_and_Strings](08_Arrays_and_Strings/FUNCTIONS.md) | `int find_max_index(const int arr[], int size)` | Returns the first index of the maximum value in a non-empty array | `08_Arrays_and_Strings/q36.c` |
+| [08_Arrays_and_Strings](08_Arrays_and_Strings/FUNCTIONS.md) | `int find_spike_fault_window(const int arr[], int size, int limit)` | Finds the first 5-sample window with at least 3 samples strictly above `limit` | `08_Arrays_and_Strings/q37.c` |
+| [08_Arrays_and_Strings](08_Arrays_and_Strings/FUNCTIONS.md) | `int max_of(const int data[], int length)` | Repaired maximum finder seeded from `data[0]` (works on all-negative arrays) | `08_Arrays_and_Strings/q38.c` |
+| [08_Arrays_and_Strings](08_Arrays_and_Strings/FUNCTIONS.md) | `void print_adjacent_diffs(const int arr[], int size)` | Prints `arr[i] - arr[i - 1]` for `i = 1..size - 1` on one line | `08_Arrays_and_Strings/q47.c` |
+| [08_Arrays_and_Strings](08_Arrays_and_Strings/FUNCTIONS.md) | `int manual_strlen(const char s[])` | Computes the length of a NUL-terminated string without `<string.h>` | `08_Arrays_and_Strings/q48.c`, `08_Arrays_and_Strings/q52.c` |
+| [08_Arrays_and_Strings](08_Arrays_and_Strings/FUNCTIONS.md) | `void strip_newline(char s[])` | Strips a trailing `'\n'` (and preceding `'\r'`, if present) from a `fgets` buffer | `08_Arrays_and_Strings/q41.c`, `08_Arrays_and_Strings/q49.c`, `08_Arrays_and_Strings/q52.c` |
+| [08_Arrays_and_Strings](08_Arrays_and_Strings/FUNCTIONS.md) | `void strip_and_drain(char s[])` | Strips trailing `'\n'`/`'\r'` and drains excess input through `'\n'`/`EOF` if a line overflowed the buffer | `08_Arrays_and_Strings/q50.c`, `08_Arrays_and_Strings/q51.c`, `08_Arrays_and_Strings/q56.c`, `08_Arrays_and_Strings/q58.c` |
+| [08_Arrays_and_Strings](08_Arrays_and_Strings/FUNCTIONS.md) | `int is_palindrome(const char s[])` | Case-sensitive two-index palindrome check on a NUL-terminated string | `08_Arrays_and_Strings/q52.c` |
+| [08_Arrays_and_Strings](08_Arrays_and_Strings/FUNCTIONS.md) | `int find_first(const int arr[], int size, int target)` | Early-return linear search for the first index equal to `target` | `08_Arrays_and_Strings/q53.c`, `08_Arrays_and_Strings/q58.c` |
+| [08_Arrays_and_Strings](08_Arrays_and_Strings/FUNCTIONS.md) | `int find_last(const int arr[], int size, int target)` | Reverse linear search for the last index equal to `target` | `08_Arrays_and_Strings/q58.c` |
 | [08_Arrays_and_Strings](08_Arrays_and_Strings/FUNCTIONS.md) | `void print_array(const int arr[], int size)` | Print integer array of length `size` | Chapter Template |
 | [08_Arrays_and_Strings](08_Arrays_and_Strings/FUNCTIONS.md) | `int array_sum(const int arr[], int size)` | Sum all elements of an integer array | Chapter Template |
 | [08_Arrays_and_Strings](08_Arrays_and_Strings/FUNCTIONS.md) | `void reverse_array(int arr[], int size)` | Reverse an integer array in place | Chapter Template |

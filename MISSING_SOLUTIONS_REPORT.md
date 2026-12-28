@@ -3,8 +3,8 @@
 Automated gap report comparing all course questions extracted from [https://teach.tom-cohen.com/courses/c-programming](https://teach.tom-cohen.com/courses/c-programming) against the local `.c` files in this workspace.
 
 - **Total Course Questions Extracted:** 698
-- **Solved (Matched to Local `.c` Files):** 49
-- **Missing Solutions:** 649
+- **Solved (Matched to Local `.c` Files):** 385 (49 previously matched + 336 newly added in Units 01–08)
+- **Missing Solutions:** 313
 - **Unmatched Local `.c` Files:** 9 (3 non-empty standalone/class files + 6 empty 0-byte placeholder files)
 - **Inaccessible / Paywalled Pages:** 0 (all 40 course pages fetched cleanly)
 
@@ -14,14 +14,14 @@ Automated gap report comparing all course questions extracted from [https://teac
 
 | Chapter | Total Questions | Solved | Missing | Unmatched Local `.c` Files |
 | --- | ---: | ---: | ---: | ---: |
-| [01_Intro_to_C](01_Intro_to_C/QUESTIONS.md) | 33 | 0 | 33 | 0 |
-| [02_Variables_and_Arithmetic](02_Variables_and_Arithmetic/QUESTIONS.md) | 71 | 20 | 51 | 0 |
-| [03_Input_and_Output](03_Input_and_Output/QUESTIONS.md) | 23 | 0 | 23 | 1 |
-| [04_Conditions_and_Decisions](04_Conditions_and_Decisions/QUESTIONS.md) | 47 | 7 | 40 | 0 |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | 59 | 1 | 58 | 2 |
-| [06_Loops](06_Loops/QUESTIONS.md) | 53 | 7 | 46 | 1 |
-| [07_Functions](07_Functions/QUESTIONS.md) | 39 | 0 | 39 | 1 |
-| [08_Arrays_and_Strings](08_Arrays_and_Strings/QUESTIONS.md) | 58 | 12 | 46 | 1 |
+| [01_Intro_to_C](01_Intro_to_C/QUESTIONS.md) | 33 | 33 | 0 | 0 |
+| [02_Variables_and_Arithmetic](02_Variables_and_Arithmetic/QUESTIONS.md) | 71 | 71 | 0 | 0 |
+| [03_Input_and_Output](03_Input_and_Output/QUESTIONS.md) | 23 | 23 | 0 | 1 |
+| [04_Conditions_and_Decisions](04_Conditions_and_Decisions/QUESTIONS.md) | 47 | 47 | 0 | 0 |
+| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | 59 | 59 | 0 | 2 |
+| [06_Loops](06_Loops/QUESTIONS.md) | 53 | 53 | 0 | 1 |
+| [07_Functions](07_Functions/QUESTIONS.md) | 39 | 39 | 0 | 1 |
+| [08_Arrays_and_Strings](08_Arrays_and_Strings/QUESTIONS.md) | 58 | 58 | 0 | 1 |
 | [09_2D_Arrays](09_2D_Arrays/QUESTIONS.md) | 78 | 0 | 78 | 1 |
 | [10_Sorting_and_Efficiency](10_Sorting_and_Efficiency/QUESTIONS.md) | 91 | 2 | 89 | 0 |
 | [11_String_and_Char_Libraries](11_String_and_Char_Libraries/QUESTIONS.md) | 19 | 0 | 19 | 1 |
@@ -33,7 +33,7 @@ Automated gap report comparing all course questions extracted from [https://teac
 | [17_C_Lab_18_Experiments](17_C_Lab_18_Experiments/QUESTIONS.md) | 18 | 0 | 18 | 0 |
 | [18_About_the_Course](18_About_the_Course/QUESTIONS.md) | 0 | 0 | 0 | 0 |
 | [Simulation_02](Simulation_02/QUESTIONS.md) | 0 | 0 | 0 | 1 |
-| **Total** | **698** | **49** | **649** | **9** |
+| **Total** | **698** | **385** | **313** | **9** |
 
 ---
 
@@ -43,6 +43,15 @@ Some `.c` files imported from USB lesson folders solve questions belonging to a 
 
 - **Unit 04 (`04_Conditions_and_Decisions`)** — 7 solutions currently stored in `03_Input_and_Output/` (`b7.c` → Q7, `c15.c` → Q15, `d18.c` → Q18, `temprature.c` → Q19, `e24.c` → Q24, `e25.c` → Q25, `e26.c` → Q26).
 - **Unit 10 (`10_Sorting_and_Efficiency`)** — 2 solutions currently stored in `09_2D_Arrays/` (`13.c` → Q13 Selection sort ascending, `14.c` → Q20 Merge two sorted arrays with insertion sort).
+
+**Known bugs in the 7 untouched Unit 04 cross-folder files in `03_Input_and_Output/` (report only; not modified):**
+- `b7.c` (`#8 c-4-07`): MSVC-only `scanf_s`, hard tabs, extra prompt, lowercase `"multiple of 5"` without `\n` (spec: `Multiple of 5`).
+- `c15.c` (`#16 c-4-15`): leading `\n` and no trailing `\n`, `"freezing"` / `"not freezing"` instead of `Freezing or below` / `Above freezing`, hard tabs.
+- `d18.c` (`#20 c-4-18`): `"First bigger"` / `"Second bigger"` (no `\n`) instead of `First is larger` / `Second is larger`, hard tabs, trailing whitespace.
+- `temprature.c` (`#21 c-4-19`): filename typo; global `unsigned int t` (spec requires `double`, breaking negative/fractional temperatures); `-Wformat` mismatch `scanf_s("%d", &t)` with `unsigned int *`; MSVC-only `scanf_s`; lowercase output; hard tabs.
+- `e24.c` (`#29 c-4-24`): missing `else` branch (prints `"leap!"` with no `\n`, nothing otherwise; spec requires `Leap year` / `Not a leap year`), hard tabs.
+- `e25.c` (`#30 c-4-25`): compares `char memb` to string literals `"Y"`/`"y"` (pointer vs. integer comparison; must be `'Y'`/`'y'`), omits `return 0;`, `"discount"`/`"regular"` (no `\n`; spec: `Discount`/`Regular price`), hard tabs.
+- `e26.c` (`#31 c-4-26`): compile error (missing `;` after `printf("large")`), swapped division `(divisor / num) > 5` instead of `(num / divisor) > 5` (div-by-zero when `num == 0`), missing `else` (`Condition not satisfied`), no `\n`, omits `return 0;`.
 
 ---
 
@@ -70,346 +79,16 @@ None — all 40 practice, lab-workshop, and course-info pages linked from [https
 
 ---
 
-## Detailed List of Missing Questions (649 Total)
+## Verification Note (Units 01–08)
+
+All 336 newly added `qNN.c` files across Units 01–08 passed static ISO C17 verification with 0 errors and 0 real warnings (checked encoding, headers, `int main(void)` + `return 0;`, `printf`/`scanf` specifier and argument matching, prototype/definition consistency, balanced delimiters, control-flow/scope safety, and unit concept ceilings). Real GCC compilation could not run because `D:\w64devkit\bin\gcc.exe` was unmounted during this run; recommend running `gcc -std=c17 -Wall -Wextra` once `D:\w64devkit` is re-mounted.
+
+---
+
+## Detailed List of Missing Questions (313 Total)
 
 | Chapter | Question # | Short Title | URL |
 | --- | --- | --- | --- |
-| [01_Intro_to_C](01_Intro_to_C/QUESTIONS.md) | #1 (`c-1-01`) | 1. Prepare a cup of tea | [Link](https://teach.tom-cohen.com/courses/c-programming/intro/practice#c-1-01) |
-| [01_Intro_to_C](01_Intro_to_C/QUESTIONS.md) | #2 (`c-1-02`) | 2. Draw a simple house | [Link](https://teach.tom-cohen.com/courses/c-programming/intro/practice#c-1-02) |
-| [01_Intro_to_C](01_Intro_to_C/QUESTIONS.md) | #3 (`c-1-03`) | 3. Send a text message | [Link](https://teach.tom-cohen.com/courses/c-programming/intro/practice#c-1-03) |
-| [01_Intro_to_C](01_Intro_to_C/QUESTIONS.md) | #4 (`c-1-04`) | 4. Make it exact | [Link](https://teach.tom-cohen.com/courses/c-programming/intro/practice#c-1-04) |
-| [01_Intro_to_C](01_Intro_to_C/QUESTIONS.md) | #5 (`c-1-05`) | 5. Measure a battery | [Link](https://teach.tom-cohen.com/courses/c-programming/intro/practice#c-1-05) |
-| [01_Intro_to_C](01_Intro_to_C/QUESTIONS.md) | #6 (`c-1-06`) | 6. Find the problems | [Link](https://teach.tom-cohen.com/courses/c-programming/intro/practice#c-1-06) |
-| [01_Intro_to_C](01_Intro_to_C/QUESTIONS.md) | #7 (`c-1-07`) | 7. Which layer? | [Link](https://teach.tom-cohen.com/courses/c-programming/intro/practice#c-1-07) |
-| [01_Intro_to_C](01_Intro_to_C/QUESTIONS.md) | #8 (`c-1-08`) | 8. Be the processor | [Link](https://teach.tom-cohen.com/courses/c-programming/intro/practice#c-1-08) |
-| [01_Intro_to_C](01_Intro_to_C/QUESTIONS.md) | #9 (`c-1-09`) | 9. The portability problem | [Link](https://teach.tom-cohen.com/courses/c-programming/intro/practice#c-1-09) |
-| [01_Intro_to_C](01_Intro_to_C/QUESTIONS.md) | #10 (`c-1-10`) | 10. Order the chain | [Link](https://teach.tom-cohen.com/courses/c-programming/intro/practice#c-1-10) |
-| [01_Intro_to_C](01_Intro_to_C/QUESTIONS.md) | #11 (`c-1-11`) | 11. The history of C | [Link](https://teach.tom-cohen.com/courses/c-programming/intro/practice#c-1-11) |
-| [01_Intro_to_C](01_Intro_to_C/QUESTIONS.md) | #12 (`c-1-12`) | 12. Why C for a microcontroller? | [Link](https://teach.tom-cohen.com/courses/c-programming/intro/practice#c-1-12) |
-| [01_Intro_to_C](01_Intro_to_C/QUESTIONS.md) | #13 (`c-1-13`) | 13. The working loop | [Link](https://teach.tom-cohen.com/courses/c-programming/intro/practice#c-1-13) |
-| [01_Intro_to_C](01_Intro_to_C/QUESTIONS.md) | #14 (`c-1-14`) | 14. Predict the output | [Link](https://teach.tom-cohen.com/courses/c-programming/intro/practice#c-1-14) |
-| [01_Intro_to_C](01_Intro_to_C/QUESTIONS.md) | #15 (`c-1-15`) | 15. Team display | [Link](https://teach.tom-cohen.com/courses/c-programming/intro/practice#c-1-15) |
-| [01_Intro_to_C](01_Intro_to_C/QUESTIONS.md) | #16 (`c-1-16`) | 16. Sensor console, with a fourth line | [Link](https://teach.tom-cohen.com/courses/c-programming/intro/practice#c-1-16) |
-| [01_Intro_to_C](01_Intro_to_C/QUESTIONS.md) | #17 (`c-1-17`) | 17. Boot sequence | [Link](https://teach.tom-cohen.com/courses/c-programming/intro/practice#c-1-17) |
-| [01_Intro_to_C](01_Intro_to_C/QUESTIONS.md) | #18 (`c-1-18`) | 18. Fix the bugs | [Link](https://teach.tom-cohen.com/courses/c-programming/intro/practice#c-1-18) |
-| [01_Intro_to_C](01_Intro_to_C/QUESTIONS.md) | #19 (`c-1-19`) | 19. House style check | [Link](https://teach.tom-cohen.com/courses/c-programming/intro/practice#c-1-19) |
-| [01_Intro_to_C](01_Intro_to_C/QUESTIONS.md) | #20 (`c-1-20`) | 20. From memory | [Link](https://teach.tom-cohen.com/courses/c-programming/intro/practice#c-1-20) |
-| [01_Intro_to_C](01_Intro_to_C/QUESTIONS.md) | #21 (`c-1-21`) | 21. The kettle never switches off | [Link](https://teach.tom-cohen.com/courses/c-programming/intro/practice#c-1-21) |
-| [01_Intro_to_C](01_Intro_to_C/QUESTIONS.md) | #22 (`c-1-22`) | 22. Trace the thermostat | [Link](https://teach.tom-cohen.com/courses/c-programming/intro/practice#c-1-22) |
-| [01_Intro_to_C](01_Intro_to_C/QUESTIONS.md) | #23 (`c-1-23`) | 23. A recipe and a program | [Link](https://teach.tom-cohen.com/courses/c-programming/intro/practice#c-1-23) |
-| [01_Intro_to_C](01_Intro_to_C/QUESTIONS.md) | #24 (`c-1-24`) | 24. True or false: the compiler | [Link](https://teach.tom-cohen.com/courses/c-programming/intro/practice#c-1-24) |
-| [01_Intro_to_C](01_Intro_to_C/QUESTIONS.md) | #25 (`c-1-25`) | 25. Two lines from one printf | [Link](https://teach.tom-cohen.com/courses/c-programming/intro/practice#c-1-25) |
-| [01_Intro_to_C](01_Intro_to_C/QUESTIONS.md) | #26 (`c-1-26`) | 26. Why was C invented? | [Link](https://teach.tom-cohen.com/courses/c-programming/intro/practice#c-1-26) |
-| [01_Intro_to_C](01_Intro_to_C/QUESTIONS.md) | #27 (`c-1-27`) | 27. A missing quote | [Link](https://teach.tom-cohen.com/courses/c-programming/intro/practice#c-1-27) |
-| [01_Intro_to_C](01_Intro_to_C/QUESTIONS.md) | #28 (`c-1-28`) | 28. Check an AI assistant's program | [Link](https://teach.tom-cohen.com/courses/c-programming/intro/practice#c-1-28) |
-| [01_Intro_to_C](01_Intro_to_C/QUESTIONS.md) | #29 (`c-1-29`) | 29. Memory on a small chip | [Link](https://teach.tom-cohen.com/courses/c-programming/intro/practice#c-1-29) |
-| [01_Intro_to_C](01_Intro_to_C/QUESTIONS.md) | #30 (`c-1-30`) | 30. A thermostat that handles a broken sensor | [Link](https://teach.tom-cohen.com/courses/c-programming/intro/practice#c-1-30) |
-| [01_Intro_to_C](01_Intro_to_C/QUESTIONS.md) | #31 (`c-1-31`) | 31. A fridge works the other way round | [Link](https://teach.tom-cohen.com/courses/c-programming/intro/practice#c-1-31) |
-| [01_Intro_to_C](01_Intro_to_C/QUESTIONS.md) | #32 (`c-1-32`) | 32. Name the shape | [Link](https://teach.tom-cohen.com/courses/c-programming/intro/practice#c-1-32) |
-| [01_Intro_to_C](01_Intro_to_C/QUESTIONS.md) | #33 (`c-1-33`) | 33. Pseudocode for a sum | [Link](https://teach.tom-cohen.com/courses/c-programming/intro/practice#c-1-33) |
-| [02_Variables_and_Arithmetic](02_Variables_and_Arithmetic/QUESTIONS.md) | #1 (`c-2-01`) | Checkpoint: choose, declare and justify | [Link](https://teach.tom-cohen.com/courses/c-programming/variables/practice#c-2-01) |
-| [02_Variables_and_Arithmetic](02_Variables_and_Arithmetic/QUESTIONS.md) | #2 (`c-2-02`) | Exercise 1: approve or reject each name | [Link](https://teach.tom-cohen.com/courses/c-programming/variables/practice#c-2-02) |
-| [02_Variables_and_Arithmetic](02_Variables_and_Arithmetic/QUESTIONS.md) | #3 (`c-2-03`) | Exercise 2: complete the trace without running | [Link](https://teach.tom-cohen.com/courses/c-programming/variables/practice#c-2-03) |
-| [02_Variables_and_Arithmetic](02_Variables_and_Arithmetic/QUESTIONS.md) | #4 (`c-2-04`) | Exercise 3: calculate exactly as C will | [Link](https://teach.tom-cohen.com/courses/c-programming/variables/practice#c-2-04) |
-| [02_Variables_and_Arithmetic](02_Variables_and_Arithmetic/QUESTIONS.md) | #5 (`c-2-05`) | Exercise 4: trace the power program | [Link](https://teach.tom-cohen.com/courses/c-programming/variables/practice#c-2-05) |
-| [02_Variables_and_Arithmetic](02_Variables_and_Arithmetic/QUESTIONS.md) | #6 (`c-2-06`) | Exercise 5: total three series resistors | [Link](https://teach.tom-cohen.com/courses/c-programming/variables/practice#c-2-06) |
-| [02_Variables_and_Arithmetic](02_Variables_and_Arithmetic/QUESTIONS.md) | #7 (`c-2-07`) | Exercise 6: average three sensor readings | [Link](https://teach.tom-cohen.com/courses/c-programming/variables/practice#c-2-07) |
-| [02_Variables_and_Arithmetic](02_Variables_and_Arithmetic/QUESTIONS.md) | #8 (`c-2-08`) | Debugging incident: right formula, wrong result | [Link](https://teach.tom-cohen.com/courses/c-programming/variables/practice#c-2-08) |
-| [02_Variables_and_Arithmetic](02_Variables_and_Arithmetic/QUESTIONS.md) | #9 (`c-2-09`) | Exercise 7: panel perimeter and area | [Link](https://teach.tom-cohen.com/courses/c-programming/variables/practice#c-2-09) |
-| [02_Variables_and_Arithmetic](02_Variables_and_Arithmetic/QUESTIONS.md) | #10 (`c-2-10`) | Exercise 8: current with Ohm's law | [Link](https://teach.tom-cohen.com/courses/c-programming/variables/practice#c-2-10) |
-| [02_Variables_and_Arithmetic](02_Variables_and_Arithmetic/QUESTIONS.md) | #11 (`c-2-11`) | Exercise 9: electrical power | [Link](https://teach.tom-cohen.com/courses/c-programming/variables/practice#c-2-11) |
-| [02_Variables_and_Arithmetic](02_Variables_and_Arithmetic/QUESTIONS.md) | #12 (`c-2-12`) | Exercise 10: Celsius to Fahrenheit | [Link](https://teach.tom-cohen.com/courses/c-programming/variables/practice#c-2-12) |
-| [02_Variables_and_Arithmetic](02_Variables_and_Arithmetic/QUESTIONS.md) | #13 (`c-2-13`) | Exercise 11: a 10-bit ADC code to voltage | [Link](https://teach.tom-cohen.com/courses/c-programming/variables/practice#c-2-13) |
-| [02_Variables_and_Arithmetic](02_Variables_and_Arithmetic/QUESTIONS.md) | #14 (`c-2-14`) | Exercise 12: split elapsed seconds | [Link](https://teach.tom-cohen.com/courses/c-programming/variables/practice#c-2-14) |
-| [02_Variables_and_Arithmetic](02_Variables_and_Arithmetic/QUESTIONS.md) | #15 (`c-2-15`) | Exercise 13: swap two stored readings | [Link](https://teach.tom-cohen.com/courses/c-programming/variables/practice#c-2-15) |
-| [02_Variables_and_Arithmetic](02_Variables_and_Arithmetic/QUESTIONS.md) | #16 (`c-2-16`) | Team mission: the battery test receipt | [Link](https://teach.tom-cohen.com/courses/c-programming/variables/practice#c-2-16) |
-| [02_Variables_and_Arithmetic](02_Variables_and_Arithmetic/QUESTIONS.md) | #17 (`c-2-17`) | Exit check: trace, calculate and explain | [Link](https://teach.tom-cohen.com/courses/c-programming/variables/practice#c-2-17) |
-| [02_Variables_and_Arithmetic](02_Variables_and_Arithmetic/QUESTIONS.md) | #26 (`c-2-26`) | 9. Price including tax | [Link](https://teach.tom-cohen.com/courses/c-programming/variables/practice#c-2-26) |
-| [02_Variables_and_Arithmetic](02_Variables_and_Arithmetic/QUESTIONS.md) | #27 (`c-2-27`) | 10. Simple interest | [Link](https://teach.tom-cohen.com/courses/c-programming/variables/practice#c-2-27) |
-| [02_Variables_and_Arithmetic](02_Variables_and_Arithmetic/QUESTIONS.md) | #28 (`c-2-28`) | 11. Seconds to minutes | [Link](https://teach.tom-cohen.com/courses/c-programming/variables/practice#c-2-28) |
-| [02_Variables_and_Arithmetic](02_Variables_and_Arithmetic/QUESTIONS.md) | #41 (`c-2-41`) | 24. Split a bill | [Link](https://teach.tom-cohen.com/courses/c-programming/variables/practice#c-2-41) |
-| [02_Variables_and_Arithmetic](02_Variables_and_Arithmetic/QUESTIONS.md) | #42 (`c-2-42`) | 25. Difference between two times | [Link](https://teach.tom-cohen.com/courses/c-programming/variables/practice#c-2-42) |
-| [02_Variables_and_Arithmetic](02_Variables_and_Arithmetic/QUESTIONS.md) | #43 (`c-2-43`) | 26. Percentage change | [Link](https://teach.tom-cohen.com/courses/c-programming/variables/practice#c-2-43) |
-| [02_Variables_and_Arithmetic](02_Variables_and_Arithmetic/QUESTIONS.md) | #44 (`c-2-44`) | 27. Predict integer division | [Link](https://teach.tom-cohen.com/courses/c-programming/variables/practice#c-2-44) |
-| [02_Variables_and_Arithmetic](02_Variables_and_Arithmetic/QUESTIONS.md) | #45 (`c-2-45`) | 28. Predict division after a cast | [Link](https://teach.tom-cohen.com/courses/c-programming/variables/practice#c-2-45) |
-| [02_Variables_and_Arithmetic](02_Variables_and_Arithmetic/QUESTIONS.md) | #46 (`c-2-46`) | 29. Complete the trace | [Link](https://teach.tom-cohen.com/courses/c-programming/variables/practice#c-2-46) |
-| [02_Variables_and_Arithmetic](02_Variables_and_Arithmetic/QUESTIONS.md) | #47 (`c-2-47`) | 30. Evaluate exactly as C does | [Link](https://teach.tom-cohen.com/courses/c-programming/variables/practice#c-2-47) |
-| [02_Variables_and_Arithmetic](02_Variables_and_Arithmetic/QUESTIONS.md) | #48 (`c-2-48`) | Extra 1: a value doubled twice | [Link](https://teach.tom-cohen.com/courses/c-programming/variables/practice#c-2-48) |
-| [02_Variables_and_Arithmetic](02_Variables_and_Arithmetic/QUESTIONS.md) | #49 (`c-2-49`) | Extra 2: What does each variable keep? | [Link](https://teach.tom-cohen.com/courses/c-programming/variables/practice#c-2-49) |
-| [02_Variables_and_Arithmetic](02_Variables_and_Arithmetic/QUESTIONS.md) | #50 (`c-2-50`) | Extra 3: Hexadecimal and octal | [Link](https://teach.tom-cohen.com/courses/c-programming/variables/practice#c-2-50) |
-| [02_Variables_and_Arithmetic](02_Variables_and_Arithmetic/QUESTIONS.md) | #51 (`c-2-51`) | Extra 4: Swap two gap readings | [Link](https://teach.tom-cohen.com/courses/c-programming/variables/practice#c-2-51) |
-| [02_Variables_and_Arithmetic](02_Variables_and_Arithmetic/QUESTIONS.md) | #52 (`c-2-52`) | Extra 5: Millivolts without floating point | [Link](https://teach.tom-cohen.com/courses/c-programming/variables/practice#c-2-52) |
-| [02_Variables_and_Arithmetic](02_Variables_and_Arithmetic/QUESTIONS.md) | #53 (`c-2-53`) | Extra 6: A ring buffer index | [Link](https://teach.tom-cohen.com/courses/c-programming/variables/practice#c-2-53) |
-| [02_Variables_and_Arithmetic](02_Variables_and_Arithmetic/QUESTIONS.md) | #54 (`c-2-54`) | Extra 7: Four digits for a display | [Link](https://teach.tom-cohen.com/courses/c-programming/variables/practice#c-2-54) |
-| [02_Variables_and_Arithmetic](02_Variables_and_Arithmetic/QUESTIONS.md) | #55 (`c-2-55`) | Extra 8: A temperature in hundredths | [Link](https://teach.tom-cohen.com/courses/c-programming/variables/practice#c-2-55) |
-| [02_Variables_and_Arithmetic](02_Variables_and_Arithmetic/QUESTIONS.md) | #56 (`c-2-56`) | Extra 9: Counters that wrap around | [Link](https://teach.tom-cohen.com/courses/c-programming/variables/practice#c-2-56) |
-| [02_Variables_and_Arithmetic](02_Variables_and_Arithmetic/QUESTIONS.md) | #57 (`c-2-57`) | Extra 10: Choose a type that is big enough | [Link](https://teach.tom-cohen.com/courses/c-programming/variables/practice#c-2-57) |
-| [02_Variables_and_Arithmetic](02_Variables_and_Arithmetic/QUESTIONS.md) | #58 (`c-2-58`) | Extra 11: Check an AI assistant's average | [Link](https://teach.tom-cohen.com/courses/c-programming/variables/practice#c-2-58) |
-| [02_Variables_and_Arithmetic](02_Variables_and_Arithmetic/QUESTIONS.md) | #59 (`c-2-59`) | Extra 12: A swap without temp | [Link](https://teach.tom-cohen.com/courses/c-programming/variables/practice#c-2-59) |
-| [02_Variables_and_Arithmetic](02_Variables_and_Arithmetic/QUESTIONS.md) | #60 (`c-2-71`) | Extra 13: Short forms | [Link](https://teach.tom-cohen.com/courses/c-programming/variables/practice#c-2-71) |
-| [02_Variables_and_Arithmetic](02_Variables_and_Arithmetic/QUESTIONS.md) | #61 (`c-2-60`) | Bits 1: Six operators by hand | [Link](https://teach.tom-cohen.com/courses/c-programming/variables/practice#c-2-60) |
-| [02_Variables_and_Arithmetic](02_Variables_and_Arithmetic/QUESTIONS.md) | #62 (`c-2-61`) | Bits 2: Hex, binary and masks | [Link](https://teach.tom-cohen.com/courses/c-programming/variables/practice#c-2-61) |
-| [02_Variables_and_Arithmetic](02_Variables_and_Arithmetic/QUESTIONS.md) | #63 (`c-2-62`) | Bits 3: Trace the status byte | [Link](https://teach.tom-cohen.com/courses/c-programming/variables/practice#c-2-62) |
-| [02_Variables_and_Arithmetic](02_Variables_and_Arithmetic/QUESTIONS.md) | #64 (`c-2-63`) | Bits 4: Odd or even with & 1 | [Link](https://teach.tom-cohen.com/courses/c-programming/variables/practice#c-2-63) |
-| [02_Variables_and_Arithmetic](02_Variables_and_Arithmetic/QUESTIONS.md) | #65 (`c-2-64`) | Bits 5: Reading fields of a register | [Link](https://teach.tom-cohen.com/courses/c-programming/variables/practice#c-2-64) |
-| [02_Variables_and_Arithmetic](02_Variables_and_Arithmetic/QUESTIONS.md) | #66 (`c-2-65`) | Bits 6: Colours for a small display | [Link](https://teach.tom-cohen.com/courses/c-programming/variables/practice#c-2-65) |
-| [02_Variables_and_Arithmetic](02_Variables_and_Arithmetic/QUESTIONS.md) | #67 (`c-2-66`) | Bits 7: Checking an AI assistant's line | [Link](https://teach.tom-cohen.com/courses/c-programming/variables/practice#c-2-66) |
-| [02_Variables_and_Arithmetic](02_Variables_and_Arithmetic/QUESTIONS.md) | #68 (`c-2-67`) | Bits 8: Packing a CAN signal byte | [Link](https://teach.tom-cohen.com/courses/c-programming/variables/practice#c-2-67) |
-| [02_Variables_and_Arithmetic](02_Variables_and_Arithmetic/QUESTIONS.md) | #69 (`c-2-68`) | Bits 9: Counting the flags that are set | [Link](https://teach.tom-cohen.com/courses/c-programming/variables/practice#c-2-68) |
-| [02_Variables_and_Arithmetic](02_Variables_and_Arithmetic/QUESTIONS.md) | #70 (`c-2-69`) | Bits 10: Multiplying by 10 with shifts | [Link](https://teach.tom-cohen.com/courses/c-programming/variables/practice#c-2-69) |
-| [02_Variables_and_Arithmetic](02_Variables_and_Arithmetic/QUESTIONS.md) | #71 (`c-2-70`) | Bits 11: A swap with XOR | [Link](https://teach.tom-cohen.com/courses/c-programming/variables/practice#c-2-70) |
-| [03_Input_and_Output](03_Input_and_Output/QUESTIONS.md) | #1 (`c-3-01`) | 1. Predict the output | [Link](https://teach.tom-cohen.com/courses/c-programming/input-output/practice#c-3-01) |
-| [03_Input_and_Output](03_Input_and_Output/QUESTIONS.md) | #2 (`c-3-02`) | 2. Bench status label | [Link](https://teach.tom-cohen.com/courses/c-programming/input-output/practice#c-3-02) |
-| [03_Input_and_Output](03_Input_and_Output/QUESTIONS.md) | #3 (`c-3-35`) | 35. Backslashes and quotes | [Link](https://teach.tom-cohen.com/courses/c-programming/input-output/practice#c-3-35) |
-| [03_Input_and_Output](03_Input_and_Output/QUESTIONS.md) | #4 (`c-3-36`) | 36. Width and precision | [Link](https://teach.tom-cohen.com/courses/c-programming/input-output/practice#c-3-36) |
-| [03_Input_and_Output](03_Input_and_Output/QUESTIONS.md) | #5 (`c-3-37`) | 37. A register value in hexadecimal | [Link](https://teach.tom-cohen.com/courses/c-programming/input-output/practice#c-3-37) |
-| [03_Input_and_Output](03_Input_and_Output/QUESTIONS.md) | #6 (`c-3-38`) | 38. Very small and very large values | [Link](https://teach.tom-cohen.com/courses/c-programming/input-output/practice#c-3-38) |
-| [03_Input_and_Output](03_Input_and_Output/QUESTIONS.md) | #7 (`c-3-43`) | 43. A readings table that lines up | [Link](https://teach.tom-cohen.com/courses/c-programming/input-output/practice#c-3-43) |
-| [03_Input_and_Output](03_Input_and_Output/QUESTIONS.md) | #8 (`c-3-03`) | 3. Temperature | [Link](https://teach.tom-cohen.com/courses/c-programming/input-output/practice#c-3-03) |
-| [03_Input_and_Output](03_Input_and_Output/QUESTIONS.md) | #9 (`c-3-39`) | 39. One character in, two characters out | [Link](https://teach.tom-cohen.com/courses/c-programming/input-output/practice#c-3-39) |
-| [03_Input_and_Output](03_Input_and_Output/QUESTIONS.md) | #10 (`c-3-05`) | 5. OperatorBadge (home practice) | [Link](https://teach.tom-cohen.com/courses/c-programming/input-output/practice#c-3-05) |
-| [03_Input_and_Output](03_Input_and_Output/QUESTIONS.md) | #11 (`c-3-40`) | 40. A clock display | [Link](https://teach.tom-cohen.com/courses/c-programming/input-output/practice#c-3-40) |
-| [03_Input_and_Output](03_Input_and_Output/QUESTIONS.md) | #12 (`c-3-41`) | 41. Power in two units | [Link](https://teach.tom-cohen.com/courses/c-programming/input-output/practice#c-3-41) |
-| [03_Input_and_Output](03_Input_and_Output/QUESTIONS.md) | #13 (`c-3-04`) | 4. Board record (team mission) | [Link](https://teach.tom-cohen.com/courses/c-programming/input-output/practice#c-3-04) |
-| [03_Input_and_Output](03_Input_and_Output/QUESTIONS.md) | #14 (`c-3-42`) | 42. The letter that was never read | [Link](https://teach.tom-cohen.com/courses/c-programming/input-output/practice#c-3-42) |
-| [03_Input_and_Output](03_Input_and_Output/QUESTIONS.md) | #15 (`c-3-06`) | 6. Four clues, four repairs | [Link](https://teach.tom-cohen.com/courses/c-programming/input-output/practice#c-3-06) |
-| [03_Input_and_Output](03_Input_and_Output/QUESTIONS.md) | #16 (`c-3-31`) | 31. Repair the average program | [Link](https://teach.tom-cohen.com/courses/c-programming/input-output/practice#c-3-31) |
-| [03_Input_and_Output](03_Input_and_Output/QUESTIONS.md) | #17 (`c-3-32`) | 32. Repair the rectangle program | [Link](https://teach.tom-cohen.com/courses/c-programming/input-output/practice#c-3-32) |
-| [03_Input_and_Output](03_Input_and_Output/QUESTIONS.md) | #18 (`c-3-33`) | 33. Repair the time-conversion program | [Link](https://teach.tom-cohen.com/courses/c-programming/input-output/practice#c-3-33) |
-| [03_Input_and_Output](03_Input_and_Output/QUESTIONS.md) | #19 (`c-3-34`) | 34. Repair the temperature program | [Link](https://teach.tom-cohen.com/courses/c-programming/input-output/practice#c-3-34) |
-| [03_Input_and_Output](03_Input_and_Output/QUESTIONS.md) | #20 (`c-3-47`) | 47. Check code written by an AI assistant | [Link](https://teach.tom-cohen.com/courses/c-programming/input-output/practice#c-3-47) |
-| [03_Input_and_Output](03_Input_and_Output/QUESTIONS.md) | #21 (`c-3-44`) | 44. Read a date with slashes | [Link](https://teach.tom-cohen.com/courses/c-programming/input-output/practice#c-3-44) |
-| [03_Input_and_Output](03_Input_and_Output/QUESTIONS.md) | #22 (`c-3-45`) | 45. An RGB LED colour in hexadecimal | [Link](https://teach.tom-cohen.com/courses/c-programming/input-output/practice#c-3-45) |
-| [03_Input_and_Output](03_Input_and_Output/QUESTIONS.md) | #23 (`c-3-46`) | 46. Why 2.675 prints as 2.67 | [Link](https://teach.tom-cohen.com/courses/c-programming/input-output/practice#c-3-46) |
-| [04_Conditions_and_Decisions](04_Conditions_and_Decisions/QUESTIONS.md) | #1 (`c-4-01`) | 1. Evaluate the comparisons | [Link](https://teach.tom-cohen.com/courses/c-programming/conditions/practice#c-4-01) |
-| [04_Conditions_and_Decisions](04_Conditions_and_Decisions/QUESTIONS.md) | #2 (`c-4-02`) | 2. Translate rules into C expressions | [Link](https://teach.tom-cohen.com/courses/c-programming/conditions/practice#c-4-02) |
-| [04_Conditions_and_Decisions](04_Conditions_and_Decisions/QUESTIONS.md) | #3 (`c-4-03`) | 3. Evaluate using stored values | [Link](https://teach.tom-cohen.com/courses/c-programming/conditions/practice#c-4-03) |
-| [04_Conditions_and_Decisions](04_Conditions_and_Decisions/QUESTIONS.md) | #4 (`c-4-04`) | 4. Assignment versus equality | [Link](https://teach.tom-cohen.com/courses/c-programming/conditions/practice#c-4-04) |
-| [04_Conditions_and_Decisions](04_Conditions_and_Decisions/QUESTIONS.md) | #5 (`c-4-05`) | 5. Design boundary tests | [Link](https://teach.tom-cohen.com/courses/c-programming/conditions/practice#c-4-05) |
-| [04_Conditions_and_Decisions](04_Conditions_and_Decisions/QUESTIONS.md) | #6 (`c-4-06`) | 6. Repair a mathematical range | [Link](https://teach.tom-cohen.com/courses/c-programming/conditions/practice#c-4-06) |
-| [04_Conditions_and_Decisions](04_Conditions_and_Decisions/QUESTIONS.md) | #7 (`c-4-35`) | 35. if (count = 0) | [Link](https://teach.tom-cohen.com/courses/c-programming/conditions/practice#c-4-35) |
-| [04_Conditions_and_Decisions](04_Conditions_and_Decisions/QUESTIONS.md) | #9 (`c-4-08`) | 8. Nonzero using logical NOT | [Link](https://teach.tom-cohen.com/courses/c-programming/conditions/practice#c-4-08) |
-| [04_Conditions_and_Decisions](04_Conditions_and_Decisions/QUESTIONS.md) | #10 (`c-4-09`) | 9. High temperature | [Link](https://teach.tom-cohen.com/courses/c-programming/conditions/practice#c-4-09) |
-| [04_Conditions_and_Decisions](04_Conditions_and_Decisions/QUESTIONS.md) | #11 (`c-4-10`) | 10. Uppercase character | [Link](https://teach.tom-cohen.com/courses/c-programming/conditions/practice#c-4-10) |
-| [04_Conditions_and_Decisions](04_Conditions_and_Decisions/QUESTIONS.md) | #12 (`c-4-11`) | 11. Even or odd | [Link](https://teach.tom-cohen.com/courses/c-programming/conditions/practice#c-4-11) |
-| [04_Conditions_and_Decisions](04_Conditions_and_Decisions/QUESTIONS.md) | #13 (`c-4-12`) | 12. Pass or fail | [Link](https://teach.tom-cohen.com/courses/c-programming/conditions/practice#c-4-12) |
-| [04_Conditions_and_Decisions](04_Conditions_and_Decisions/QUESTIONS.md) | #14 (`c-4-13`) | 13. Adult or minor | [Link](https://teach.tom-cohen.com/courses/c-programming/conditions/practice#c-4-13) |
-| [04_Conditions_and_Decisions](04_Conditions_and_Decisions/QUESTIONS.md) | #15 (`c-4-14`) | 14. Divisible or not | [Link](https://teach.tom-cohen.com/courses/c-programming/conditions/practice#c-4-14) |
-| [04_Conditions_and_Decisions](04_Conditions_and_Decisions/QUESTIONS.md) | #17 (`c-4-44`) | 44. Were both values read? | [Link](https://teach.tom-cohen.com/courses/c-programming/conditions/practice#c-4-44) |
-| [04_Conditions_and_Decisions](04_Conditions_and_Decisions/QUESTIONS.md) | #18 (`c-4-16`) | 16. Classify a number by sign | [Link](https://teach.tom-cohen.com/courses/c-programming/conditions/practice#c-4-16) |
-| [04_Conditions_and_Decisions](04_Conditions_and_Decisions/QUESTIONS.md) | #19 (`c-4-17`) | 17. Classify a score | [Link](https://teach.tom-cohen.com/courses/c-programming/conditions/practice#c-4-17) |
-| [04_Conditions_and_Decisions](04_Conditions_and_Decisions/QUESTIONS.md) | #22 (`c-4-20`) | 20. Ticket category | [Link](https://teach.tom-cohen.com/courses/c-programming/conditions/practice#c-4-20) |
-| [04_Conditions_and_Decisions](04_Conditions_and_Decisions/QUESTIONS.md) | #23 (`c-4-36`) | 36. Battery indicator | [Link](https://teach.tom-cohen.com/courses/c-programming/conditions/practice#c-4-36) |
-| [04_Conditions_and_Decisions](04_Conditions_and_Decisions/QUESTIONS.md) | #24 (`c-4-38`) | 38. The largest of three readings | [Link](https://teach.tom-cohen.com/courses/c-programming/conditions/practice#c-4-38) |
-| [04_Conditions_and_Decisions](04_Conditions_and_Decisions/QUESTIONS.md) | #25 (`c-4-21`) | 21. Valid score range | [Link](https://teach.tom-cohen.com/courses/c-programming/conditions/practice#c-4-21) |
-| [04_Conditions_and_Decisions](04_Conditions_and_Decisions/QUESTIONS.md) | #26 (`c-4-43`) | 43. Write the condition first | [Link](https://teach.tom-cohen.com/courses/c-programming/conditions/practice#c-4-43) |
-| [04_Conditions_and_Decisions](04_Conditions_and_Decisions/QUESTIONS.md) | #27 (`c-4-22`) | 22. Outside a range | [Link](https://teach.tom-cohen.com/courses/c-programming/conditions/practice#c-4-22) |
-| [04_Conditions_and_Decisions](04_Conditions_and_Decisions/QUESTIONS.md) | #28 (`c-4-23`) | 23. Accept Y or y | [Link](https://teach.tom-cohen.com/courses/c-programming/conditions/practice#c-4-23) |
-| [04_Conditions_and_Decisions](04_Conditions_and_Decisions/QUESTIONS.md) | #32 (`c-4-39`) | 39. Comfort zone of a server room | [Link](https://teach.tom-cohen.com/courses/c-programming/conditions/practice#c-4-39) |
-| [04_Conditions_and_Decisions](04_Conditions_and_Decisions/QUESTIONS.md) | #33 (`c-4-27`) | 27. Trace independent if statements | [Link](https://teach.tom-cohen.com/courses/c-programming/conditions/practice#c-4-27) |
-| [04_Conditions_and_Decisions](04_Conditions_and_Decisions/QUESTIONS.md) | #34 (`c-4-28`) | 28. Trace an else-if chain | [Link](https://teach.tom-cohen.com/courses/c-programming/conditions/practice#c-4-28) |
-| [04_Conditions_and_Decisions](04_Conditions_and_Decisions/QUESTIONS.md) | #35 (`c-4-29`) | 29. Evaluate a compound condition | [Link](https://teach.tom-cohen.com/courses/c-programming/conditions/practice#c-4-29) |
-| [04_Conditions_and_Decisions](04_Conditions_and_Decisions/QUESTIONS.md) | #36 (`c-4-30`) | 30. Repair equality | [Link](https://teach.tom-cohen.com/courses/c-programming/conditions/practice#c-4-30) |
-| [04_Conditions_and_Decisions](04_Conditions_and_Decisions/QUESTIONS.md) | #37 (`c-4-31`) | 31. Repair range validation | [Link](https://teach.tom-cohen.com/courses/c-programming/conditions/practice#c-4-31) |
-| [04_Conditions_and_Decisions](04_Conditions_and_Decisions/QUESTIONS.md) | #38 (`c-4-32`) | 32. Repair alternative characters | [Link](https://teach.tom-cohen.com/courses/c-programming/conditions/practice#c-4-32) |
-| [04_Conditions_and_Decisions](04_Conditions_and_Decisions/QUESTIONS.md) | #39 (`c-4-37`) | 37. Check a grade classifier written by an AI assistant | [Link](https://teach.tom-cohen.com/courses/c-programming/conditions/practice#c-4-37) |
-| [04_Conditions_and_Decisions](04_Conditions_and_Decisions/QUESTIONS.md) | #40 (`c-4-33`) | 33. Number analyzer (Tom's task) | [Link](https://teach.tom-cohen.com/courses/c-programming/conditions/practice#c-4-33) |
-| [04_Conditions_and_Decisions](04_Conditions_and_Decisions/QUESTIONS.md) | #41 (`c-4-34`) | 34. Predict, repair, and choose tests (Tom's exit check) | [Link](https://teach.tom-cohen.com/courses/c-programming/conditions/practice#c-4-34) |
-| [04_Conditions_and_Decisions](04_Conditions_and_Decisions/QUESTIONS.md) | #42 (`c-4-40`) | 40. A thermostat that does not switch on and off every second | [Link](https://teach.tom-cohen.com/courses/c-programming/conditions/practice#c-4-40) |
-| [04_Conditions_and_Decisions](04_Conditions_and_Decisions/QUESTIONS.md) | #43 (`c-4-41`) | 41. A 4-20 mA level sensor | [Link](https://teach.tom-cohen.com/courses/c-programming/conditions/practice#c-4-41) |
-| [04_Conditions_and_Decisions](04_Conditions_and_Decisions/QUESTIONS.md) | #44 (`c-4-42`) | 42. Classify a triangle | [Link](https://teach.tom-cohen.com/courses/c-programming/conditions/practice#c-4-42) |
-| [04_Conditions_and_Decisions](04_Conditions_and_Decisions/QUESTIONS.md) | #45 (`c-4-45`) | 45. Move the NOT inside | [Link](https://teach.tom-cohen.com/courses/c-programming/conditions/practice#c-4-45) |
-| [04_Conditions_and_Decisions](04_Conditions_and_Decisions/QUESTIONS.md) | #46 (`c-4-46`) | 46. A stop rule that fails | [Link](https://teach.tom-cohen.com/courses/c-programming/conditions/practice#c-4-46) |
-| [04_Conditions_and_Decisions](04_Conditions_and_Decisions/QUESTIONS.md) | #47 (`c-4-47`) | 47. Add the parentheses | [Link](https://teach.tom-cohen.com/courses/c-programming/conditions/practice#c-4-47) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #2 (`c-u5-02`) | Problem 02: Distance from an interval | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-02) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #3 (`c-u5-03`) | Problem 03: Closest to zero | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-03) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #4 (`c-u5-04`) | Problem 04: Median of three | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-04) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #5 (`c-u5-05`) | Problem 05: Second distinct maximum | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-05) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #6 (`c-u5-06`) | Problem 06: Three-way temperature trend | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-06) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #7 (`c-u5-07`) | Problem 07: Three-digit mirror | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-07) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #8 (`c-u5-08`) | Problem 08: Exact change decision | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-08) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #9 (`c-u5-09`) | Challenge 1: The safety state that gets overwritten | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-09) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #10 (`c-u5-10`) | Challenge 2: Two indentations, one parser | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-10) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #11 (`c-u5-11`) | Challenge 3: Fall-through map | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-11) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #12 (`c-u5-12`) | Challenge 4: The branch that must not run | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-12) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #13 (`c-u5-13`) | Challenge 5: Choose a structure and defend it | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-13) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #14 (`c-u5-14`) | Challenge 6: A legal branch that can never run | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-14) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #15 (`c-u5-15`) | Challenge 7: A minimal test set is not a random test set | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-15) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #16 (`c-u5-16`) | Challenge 8: Audit a decision table | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-16) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #17 (`c-u5-17`) | Challenge 9: Diagnose from a black-box log | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-17) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #18 (`c-u5-18`) | Problem 09: Triangle by sides | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-18) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #19 (`c-u5-19`) | Problem 10: Inclusive interval relationship | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-19) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #20 (`c-u5-20`) | Problem 11: Gregorian date validator | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-20) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #21 (`c-u5-21`) | Problem 12: Next minute | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-21) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #22 (`c-u5-22`) | Problem 13: Weekday shift | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-22) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #23 (`c-u5-23`) | Problem 14: Hex digit decoder | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-23) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #24 (`c-u5-24`) | Problem 15: Rock paper scissors | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-24) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #25 (`c-u5-25`) | Problem 16: Safe integer calculator | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-25) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #26 (`c-u5-26`) | Challenge 10: Command decoder with grouped cases | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-26) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #27 (`c-u5-27`) | Challenge 11: Rewrite without changing behaviour | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-27) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #28 (`c-u5-28`) | Challenge 12: Thermal chamber controller | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-28) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #29 (`c-u5-29`) | Challenge 13: Fan supervisor with priority and a hysteresis note | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-29) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #30 (`c-u5-30`) | Challenge 14: Certification challenge: repair and defend | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-30) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #31 (`c-u5-31`) | Problem 17: Compare two fractions | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-31) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #32 (`c-u5-32`) | Problem 18: Dominant magnitude | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-32) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #33 (`c-u5-33`) | Problem 19: RGB dominant channel | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-33) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #34 (`c-u5-34`) | Problem 20: Policy-adjusted grade | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-34) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #35 (`c-u5-35`) | Problem 21: Parking bill | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-35) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #36 (`c-u5-36`) | Problem 22: Progressive energy charge | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-36) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #37 (`c-u5-37`) | Problem 23: Elevator request filter | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-37) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #38 (`c-u5-38`) | Problem 24: Access badge decision | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-38) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #39 (`c-u5-39`) | Problem 25: Loan risk gate | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-39) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #40 (`c-u5-40`) | Problem 26: Resistor tolerance test | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-40) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #41 (`c-u5-41`) | Problem 27: ADC window decoder | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-41) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #42 (`c-u5-42`) | Problem 28: Parcel dispatch | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-42) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #43 (`c-u5-43`) | Problem 29: Battery charge controller | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-43) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #44 (`c-u5-44`) | Problem 30: Dual-sensor arbitration | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-44) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #45 (`c-u5-45`) | Problem 31: Traffic light transition | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-45) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #46 (`c-u5-46`) | Problem 32: Robot motion permit | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-46) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #47 (`c-u5-47`) | Which branch prints | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-47) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #48 (`c-u5-48`) | A check that protects a division | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-48) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #49 (`c-u5-49`) | Repair a grade chain | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-49) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #50 (`c-u5-50`) | Fall-through: add one break | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-50) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #51 (`c-u5-51`) | Rewrite with ?: | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-51) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #52 (`c-u5-52`) | Precedence of ?: | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-52) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #53 (`c-u5-53`) | ?: and switch together | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-53) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #54 (`c-u5-54`) | Complete the controller's decision table | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-54) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #55 (`c-u5-55`) | Find the fault from a test log | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-55) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #56 (`c-u5-56`) | Add a sensor fault input | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-56) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #57 (`c-u5-57`) | Gear selector | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-57) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #58 (`c-u5-58`) | Motor driver fault priority | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-58) |
-| [05_Advanced_Decisions_and_Testing](05_Advanced_Decisions_and_Testing/QUESTIONS.md) | #59 (`c-u5-59`) | Which kind of error | [Link](https://teach.tom-cohen.com/courses/c-programming/advanced-decisions/practice#c-u5-59) |
-| [06_Loops](06_Loops/QUESTIONS.md) | #1 (`c-u6-01`) | 1. Choose: read until -1 | [Link](https://teach.tom-cohen.com/courses/c-programming/loops/practice#c-u6-01) |
-| [06_Loops](06_Loops/QUESTIONS.md) | #2 (`c-u6-02`) | 2. Choose: exactly 12 samples | [Link](https://teach.tom-cohen.com/courses/c-programming/loops/practice#c-u6-02) |
-| [06_Loops](06_Loops/QUESTIONS.md) | #3 (`c-u6-03`) | 3. Choose: a menu | [Link](https://teach.tom-cohen.com/courses/c-programming/loops/practice#c-u6-03) |
-| [06_Loops](06_Loops/QUESTIONS.md) | #4 (`c-u6-04`) | 4. Trace while | [Link](https://teach.tom-cohen.com/courses/c-programming/loops/practice#c-u6-04) |
-| [06_Loops](06_Loops/QUESTIONS.md) | #5 (`c-u6-05`) | 5. Zero iterations | [Link](https://teach.tom-cohen.com/courses/c-programming/loops/practice#c-u6-05) |
-| [06_Loops](06_Loops/QUESTIONS.md) | #6 (`c-u6-06`) | 6. Trace for | [Link](https://teach.tom-cohen.com/courses/c-programming/loops/practice#c-u6-06) |
-| [06_Loops](06_Loops/QUESTIONS.md) | #7 (`c-u6-07`) | 7. Trace do...while | [Link](https://teach.tom-cohen.com/courses/c-programming/loops/practice#c-u6-07) |
-| [06_Loops](06_Loops/QUESTIONS.md) | #8 (`c-u6-08`) | 8. Complete a while loop | [Link](https://teach.tom-cohen.com/courses/c-programming/loops/practice#c-u6-08) |
-| [06_Loops](06_Loops/QUESTIONS.md) | #9 (`c-u6-09`) | 9. Complete a for loop | [Link](https://teach.tom-cohen.com/courses/c-programming/loops/practice#c-u6-09) |
-| [06_Loops](06_Loops/QUESTIONS.md) | #10 (`c-u6-10`) | 10. Complete validation | [Link](https://teach.tom-cohen.com/courses/c-programming/loops/practice#c-u6-10) |
-| [06_Loops](06_Loops/QUESTIONS.md) | #11 (`c-u6-11`) | 11. Trace an accumulator | [Link](https://teach.tom-cohen.com/courses/c-programming/loops/practice#c-u6-11) |
-| [06_Loops](06_Loops/QUESTIONS.md) | #12 (`c-u6-12`) | 12. Trace break | [Link](https://teach.tom-cohen.com/courses/c-programming/loops/practice#c-u6-12) |
-| [06_Loops](06_Loops/QUESTIONS.md) | #13 (`c-u6-13`) | 13. Trace continue | [Link](https://teach.tom-cohen.com/courses/c-programming/loops/practice#c-u6-13) |
-| [06_Loops](06_Loops/QUESTIONS.md) | #14 (`c-u6-14`) | 14. Initialize a minimum | [Link](https://teach.tom-cohen.com/courses/c-programming/loops/practice#c-u6-14) |
-| [06_Loops](06_Loops/QUESTIONS.md) | #22 (`c-u6-22`) | 22. Sentinel count and sum | [Link](https://teach.tom-cohen.com/courses/c-programming/loops/practice#c-u6-22) |
-| [06_Loops](06_Loops/QUESTIONS.md) | #23 (`c-u6-23`) | 23. Average until a sentinel | [Link](https://teach.tom-cohen.com/courses/c-programming/loops/practice#c-u6-23) |
-| [06_Loops](06_Loops/QUESTIONS.md) | #24 (`c-u6-24`) | 24. Count signs | [Link](https://teach.tom-cohen.com/courses/c-programming/loops/practice#c-u6-24) |
-| [06_Loops](06_Loops/QUESTIONS.md) | #25 (`c-u6-25`) | 25. Maximum of five values | [Link](https://teach.tom-cohen.com/courses/c-programming/loops/practice#c-u6-25) |
-| [06_Loops](06_Loops/QUESTIONS.md) | #26 (`c-u6-26`) | 26. Minimum until a sentinel | [Link](https://teach.tom-cohen.com/courses/c-programming/loops/practice#c-u6-26) |
-| [06_Loops](06_Loops/QUESTIONS.md) | #27 (`c-u6-27`) | 27. Eight sensor samples | [Link](https://teach.tom-cohen.com/courses/c-programming/loops/practice#c-u6-27) |
-| [06_Loops](06_Loops/QUESTIONS.md) | #28 (`c-u6-28`) | 28. First multiple of 7 | [Link](https://teach.tom-cohen.com/courses/c-programming/loops/practice#c-u6-28) |
-| [06_Loops](06_Loops/QUESTIONS.md) | #29 (`c-u6-29`) | 29. Rectangle with nested loops | [Link](https://teach.tom-cohen.com/courses/c-programming/loops/practice#c-u6-29) |
-| [06_Loops](06_Loops/QUESTIONS.md) | #30 (`c-u6-30`) | 30. Temperature conversion table | [Link](https://teach.tom-cohen.com/courses/c-programming/loops/practice#c-u6-30) |
-| [06_Loops](06_Loops/QUESTIONS.md) | #31 (`c-u6-31`) | 31. Repair an infinite loop | [Link](https://teach.tom-cohen.com/courses/c-programming/loops/practice#c-u6-31) |
-| [06_Loops](06_Loops/QUESTIONS.md) | #32 (`c-u6-32`) | 32. Battery sampler | [Link](https://teach.tom-cohen.com/courses/c-programming/loops/practice#c-u6-32) |
-| [06_Loops](06_Loops/QUESTIONS.md) | #33 (`c-u6-33`) | Lab 2. Largest and smallest | [Link](https://teach.tom-cohen.com/courses/c-programming/loops/practice#c-u6-33) |
-| [06_Loops](06_Loops/QUESTIONS.md) | #34 (`c-u6-34`) | Lab 4. Grades until an impossible grade | [Link](https://teach.tom-cohen.com/courses/c-programming/loops/practice#c-u6-34) |
-| [06_Loops](06_Loops/QUESTIONS.md) | #35 (`c-u6-35`) | Lab 8. Palindrome | [Link](https://teach.tom-cohen.com/courses/c-programming/loops/practice#c-u6-35) |
-| [06_Loops](06_Loops/QUESTIONS.md) | #36 (`c-u6-36`) | Final values after a while loop | [Link](https://teach.tom-cohen.com/courses/c-programming/loops/practice#c-u6-36) |
-| [06_Loops](06_Loops/QUESTIONS.md) | #37 (`c-u6-37`) | A do...while whose test is false | [Link](https://teach.tom-cohen.com/courses/c-programming/loops/practice#c-u6-37) |
-| [06_Loops](06_Loops/QUESTIONS.md) | #38 (`c-u6-38`) | Complete the code: add 1 through 5 | [Link](https://teach.tom-cohen.com/courses/c-programming/loops/practice#c-u6-38) |
-| [06_Loops](06_Loops/QUESTIONS.md) | #39 (`c-u6-39`) | Twelve samples, or thirteen | [Link](https://teach.tom-cohen.com/courses/c-programming/loops/practice#c-u6-39) |
-| [06_Loops](06_Loops/QUESTIONS.md) | #40 (`c-u6-40`) | Bug hunt: print 0 1 2 3 4 | [Link](https://teach.tom-cohen.com/courses/c-programming/loops/practice#c-u6-40) |
-| [06_Loops](06_Loops/QUESTIONS.md) | #41 (`c-u6-41`) | Reverse the digits | [Link](https://teach.tom-cohen.com/courses/c-programming/loops/practice#c-u6-41) |
-| [06_Loops](06_Loops/QUESTIONS.md) | #42 (`c-u6-42`) | Lab 9: each digit one more time | [Link](https://teach.tom-cohen.com/courses/c-programming/loops/practice#c-u6-42) |
-| [06_Loops](06_Loops/QUESTIONS.md) | #43 (`c-u6-47`) | Trace a sentinel loop | [Link](https://teach.tom-cohen.com/courses/c-programming/loops/practice#c-u6-47) |
-| [06_Loops](06_Loops/QUESTIONS.md) | #44 (`c-u6-48`) | Read two for headers | [Link](https://teach.tom-cohen.com/courses/c-programming/loops/practice#c-u6-48) |
-| [06_Loops](06_Loops/QUESTIONS.md) | #45 (`c-u6-49`) | Print 2 4 6 8 10 | [Link](https://teach.tom-cohen.com/courses/c-programming/loops/practice#c-u6-49) |
-| [06_Loops](06_Loops/QUESTIONS.md) | #46 (`c-u6-50`) | Accept only 1 to 5 | [Link](https://teach.tom-cohen.com/courses/c-programming/loops/practice#c-u6-50) |
-| [06_Loops](06_Loops/QUESTIONS.md) | #47 (`c-u6-51`) | Repair: the check that never ends | [Link](https://teach.tom-cohen.com/courses/c-programming/loops/practice#c-u6-51) |
-| [06_Loops](06_Loops/QUESTIONS.md) | #48 (`c-u6-52`) | Print the coordinates | [Link](https://teach.tom-cohen.com/courses/c-programming/loops/practice#c-u6-52) |
-| [06_Loops](06_Loops/QUESTIONS.md) | #49 (`c-u6-53`) | Battery sampler: count the low readings | [Link](https://teach.tom-cohen.com/courses/c-programming/loops/practice#c-u6-53) |
-| [06_Loops](06_Loops/QUESTIONS.md) | #50 (`c-u6-43`) | Count button presses | [Link](https://teach.tom-cohen.com/courses/c-programming/loops/practice#c-u6-43) |
-| [06_Loops](06_Loops/QUESTIONS.md) | #51 (`c-u6-44`) | Retry a sensor reading | [Link](https://teach.tom-cohen.com/courses/c-programming/loops/practice#c-u6-44) |
-| [06_Loops](06_Loops/QUESTIONS.md) | #52 (`c-u6-45`) | Longest overheating run | [Link](https://teach.tom-cohen.com/courses/c-programming/loops/practice#c-u6-45) |
-| [06_Loops](06_Loops/QUESTIONS.md) | #53 (`c-u6-46`) | Number triangle | [Link](https://teach.tom-cohen.com/courses/c-programming/loops/practice#c-u6-46) |
-| [07_Functions](07_Functions/QUESTIONS.md) | #1 (`c-7-01`) | 1. Prototype | [Link](https://teach.tom-cohen.com/courses/c-programming/functions/practice#c-7-01) |
-| [07_Functions](07_Functions/QUESTIONS.md) | #2 (`c-7-02`) | 2. Call result | [Link](https://teach.tom-cohen.com/courses/c-programming/functions/practice#c-7-02) |
-| [07_Functions](07_Functions/QUESTIONS.md) | #3 (`c-7-03`) | 3. Argument and parameter | [Link](https://teach.tom-cohen.com/courses/c-programming/functions/practice#c-7-03) |
-| [07_Functions](07_Functions/QUESTIONS.md) | #4 (`c-7-04`) | 4. void or value | [Link](https://teach.tom-cohen.com/courses/c-programming/functions/practice#c-7-04) |
-| [07_Functions](07_Functions/QUESTIONS.md) | #5 (`c-7-05`) | 5. Pass by value | [Link](https://teach.tom-cohen.com/courses/c-programming/functions/practice#c-7-05) |
-| [07_Functions](07_Functions/QUESTIONS.md) | #6 (`c-7-06`) | 6. Local scope | [Link](https://teach.tom-cohen.com/courses/c-programming/functions/practice#c-7-06) |
-| [07_Functions](07_Functions/QUESTIONS.md) | #7 (`c-7-07`) | 7. Conflicting declaration | [Link](https://teach.tom-cohen.com/courses/c-programming/functions/practice#c-7-07) |
-| [07_Functions](07_Functions/QUESTIONS.md) | #8 (`c-7-08`) | 8. Lost fraction | [Link](https://teach.tom-cohen.com/courses/c-programming/functions/practice#c-7-08) |
-| [07_Functions](07_Functions/QUESTIONS.md) | #9 (`c-7-09`) | 9. Function contract | [Link](https://teach.tom-cohen.com/courses/c-programming/functions/practice#c-7-09) |
-| [07_Functions](07_Functions/QUESTIONS.md) | #10 (`c-7-10`) | 10. Boundary set | [Link](https://teach.tom-cohen.com/courses/c-programming/functions/practice#c-7-10) |
-| [07_Functions](07_Functions/QUESTIONS.md) | #11 (`c-7-11`) | 11. Clear name | [Link](https://teach.tom-cohen.com/courses/c-programming/functions/practice#c-7-11) |
-| [07_Functions](07_Functions/QUESTIONS.md) | #12 (`c-7-12`) | 12. Early return | [Link](https://teach.tom-cohen.com/courses/c-programming/functions/practice#c-7-12) |
-| [07_Functions](07_Functions/QUESTIONS.md) | #13 (`c-7-13`) | 13. Caller responsibility | [Link](https://teach.tom-cohen.com/courses/c-programming/functions/practice#c-7-13) |
-| [07_Functions](07_Functions/QUESTIONS.md) | #14 (`c-7-14`) | 14. Program order | [Link](https://teach.tom-cohen.com/courses/c-programming/functions/practice#c-7-14) |
-| [07_Functions](07_Functions/QUESTIONS.md) | #15 (`c-7-15`) | 15. Absolute value | [Link](https://teach.tom-cohen.com/courses/c-programming/functions/practice#c-7-15) |
-| [07_Functions](07_Functions/QUESTIONS.md) | #16 (`c-7-16`) | 16. Minimum of three | [Link](https://teach.tom-cohen.com/courses/c-programming/functions/practice#c-7-16) |
-| [07_Functions](07_Functions/QUESTIONS.md) | #17 (`c-7-17`) | 17. Even test | [Link](https://teach.tom-cohen.com/courses/c-programming/functions/practice#c-7-17) |
-| [07_Functions](07_Functions/QUESTIONS.md) | #18 (`c-7-18`) | 18. Clamp | [Link](https://teach.tom-cohen.com/courses/c-programming/functions/practice#c-7-18) |
-| [07_Functions](07_Functions/QUESTIONS.md) | #19 (`c-7-19`) | 19. Temperature conversion | [Link](https://teach.tom-cohen.com/courses/c-programming/functions/practice#c-7-19) |
-| [07_Functions](07_Functions/QUESTIONS.md) | #20 (`c-7-20`) | 20. Digit count | [Link](https://teach.tom-cohen.com/courses/c-programming/functions/practice#c-7-20) |
-| [07_Functions](07_Functions/QUESTIONS.md) | #21 (`c-7-21`) | 21. Digit sum | [Link](https://teach.tom-cohen.com/courses/c-programming/functions/practice#c-7-21) |
-| [07_Functions](07_Functions/QUESTIONS.md) | #22 (`c-7-22`) | 22. Prime classifier | [Link](https://teach.tom-cohen.com/courses/c-programming/functions/practice#c-7-22) |
-| [07_Functions](07_Functions/QUESTIONS.md) | #23 (`c-7-23`) | 23. Greatest common divisor | [Link](https://teach.tom-cohen.com/courses/c-programming/functions/practice#c-7-23) |
-| [07_Functions](07_Functions/QUESTIONS.md) | #24 (`c-7-24`) | 24. Integer power | [Link](https://teach.tom-cohen.com/courses/c-programming/functions/practice#c-7-24) |
-| [07_Functions](07_Functions/QUESTIONS.md) | #25 (`c-7-25`) | 25. Voltage validity | [Link](https://teach.tom-cohen.com/courses/c-programming/functions/practice#c-7-25) |
-| [07_Functions](07_Functions/QUESTIONS.md) | #26 (`c-7-26`) | 26. Charge current | [Link](https://teach.tom-cohen.com/courses/c-programming/functions/practice#c-7-26) |
-| [07_Functions](07_Functions/QUESTIONS.md) | #27 (`c-7-27`) | 27. Triangle classifier | [Link](https://teach.tom-cohen.com/courses/c-programming/functions/practice#c-7-27) |
-| [07_Functions](07_Functions/QUESTIONS.md) | #28 (`c-7-28`) | 28. Sensor calibration | [Link](https://teach.tom-cohen.com/courses/c-programming/functions/practice#c-7-28) |
-| [07_Functions](07_Functions/QUESTIONS.md) | #29 (`c-7-29`) | 29. Menu calculator | [Link](https://teach.tom-cohen.com/courses/c-programming/functions/practice#c-7-29) |
-| [07_Functions](07_Functions/QUESTIONS.md) | #30 (`c-7-30`) | 30. Charging station controller | [Link](https://teach.tom-cohen.com/courses/c-programming/functions/practice#c-7-30) |
-| [07_Functions](07_Functions/QUESTIONS.md) | #31 (`c-7-31`) | 31. twice and the copy | [Link](https://teach.tom-cohen.com/courses/c-programming/functions/practice#c-7-31) |
-| [07_Functions](07_Functions/QUESTIONS.md) | #32 (`c-7-32`) | 32. Which call runs first | [Link](https://teach.tom-cohen.com/courses/c-programming/functions/practice#c-7-32) |
-| [07_Functions](07_Functions/QUESTIONS.md) | #33 (`c-7-33`) | 33. A static counter | [Link](https://teach.tom-cohen.com/courses/c-programming/functions/practice#c-7-33) |
-| [07_Functions](07_Functions/QUESTIONS.md) | #34 (`c-7-34`) | 34. A global and a local with the same name | [Link](https://teach.tom-cohen.com/courses/c-programming/functions/practice#c-7-34) |
-| [07_Functions](07_Functions/QUESTIONS.md) | #35 (`c-7-35`) | 35. Fan controller from two functions | [Link](https://teach.tom-cohen.com/courses/c-programming/functions/practice#c-7-35) |
-| [07_Functions](07_Functions/QUESTIONS.md) | #36 (`c-7-36`) | 36. Test a function an AI assistant drafted | [Link](https://teach.tom-cohen.com/courses/c-programming/functions/practice#c-7-36) |
-| [07_Functions](07_Functions/QUESTIONS.md) | #37 (`c-7-37`) | 37. Debounce a push button | [Link](https://teach.tom-cohen.com/courses/c-programming/functions/practice#c-7-37) |
-| [07_Functions](07_Functions/QUESTIONS.md) | #38 (`c-7-38`) | 38. Which file defines the variable | [Link](https://teach.tom-cohen.com/courses/c-programming/functions/practice#c-7-38) |
-| [07_Functions](07_Functions/QUESTIONS.md) | #39 (`c-7-39`) | 39. A water tank in its own file | [Link](https://teach.tom-cohen.com/courses/c-programming/functions/practice#c-7-39) |
-| [08_Arrays_and_Strings](08_Arrays_and_Strings/QUESTIONS.md) | #1 (`c-8-01`) | 1. Valid indexes | [Link](https://teach.tom-cohen.com/courses/c-programming/arrays-strings/practice-arrays#c-8-01) |
-| [08_Arrays_and_Strings](08_Arrays_and_Strings/QUESTIONS.md) | #2 (`c-8-02`) | 2. Element access | [Link](https://teach.tom-cohen.com/courses/c-programming/arrays-strings/practice-arrays#c-8-02) |
-| [08_Arrays_and_Strings](08_Arrays_and_Strings/QUESTIONS.md) | #3 (`c-8-03`) | 3. Declaration | [Link](https://teach.tom-cohen.com/courses/c-programming/arrays-strings/practice-arrays#c-8-03) |
-| [08_Arrays_and_Strings](08_Arrays_and_Strings/QUESTIONS.md) | #4 (`c-8-04`) | 4. Initialization | [Link](https://teach.tom-cohen.com/courses/c-programming/arrays-strings/practice-arrays#c-8-04) |
-| [08_Arrays_and_Strings](08_Arrays_and_Strings/QUESTIONS.md) | #5 (`c-8-05`) | 5. Off-by-one | [Link](https://teach.tom-cohen.com/courses/c-programming/arrays-strings/practice-arrays#c-8-05) |
-| [08_Arrays_and_Strings](08_Arrays_and_Strings/QUESTIONS.md) | #6 (`c-8-06`) | 6. Accumulation | [Link](https://teach.tom-cohen.com/courses/c-programming/arrays-strings/practice-arrays#c-8-06) |
-| [08_Arrays_and_Strings](08_Arrays_and_Strings/QUESTIONS.md) | #7 (`c-8-07`) | 7. Average type | [Link](https://teach.tom-cohen.com/courses/c-programming/arrays-strings/practice-arrays#c-8-07) |
-| [08_Arrays_and_Strings](08_Arrays_and_Strings/QUESTIONS.md) | #8 (`c-8-08`) | 8. Extremes initialization | [Link](https://teach.tom-cohen.com/courses/c-programming/arrays-strings/practice-arrays#c-8-08) |
-| [08_Arrays_and_Strings](08_Arrays_and_Strings/QUESTIONS.md) | #9 (`c-8-09`) | 9. Occurrence count | [Link](https://teach.tom-cohen.com/courses/c-programming/arrays-strings/practice-arrays#c-8-09) |
-| [08_Arrays_and_Strings](08_Arrays_and_Strings/QUESTIONS.md) | #10 (`c-8-10`) | 10. scanf into an element | [Link](https://teach.tom-cohen.com/courses/c-programming/arrays-strings/practice-arrays#c-8-10) |
-| [08_Arrays_and_Strings](08_Arrays_and_Strings/QUESTIONS.md) | #11 (`c-8-11`) | 11. Partial initializer | [Link](https://teach.tom-cohen.com/courses/c-programming/arrays-strings/practice-arrays#c-8-11) |
-| [08_Arrays_and_Strings](08_Arrays_and_Strings/QUESTIONS.md) | #12 (`c-8-12`) | 12. Outside the array | [Link](https://teach.tom-cohen.com/courses/c-programming/arrays-strings/practice-arrays#c-8-12) |
-| [08_Arrays_and_Strings](08_Arrays_and_Strings/QUESTIONS.md) | #13 (`c-8-13`) | 13. All equal | [Link](https://teach.tom-cohen.com/courses/c-programming/arrays-strings/practice-arrays#c-8-13) |
-| [08_Arrays_and_Strings](08_Arrays_and_Strings/QUESTIONS.md) | #14 (`c-8-14`) | 14. Reverse loop | [Link](https://teach.tom-cohen.com/courses/c-programming/arrays-strings/practice-arrays#c-8-14) |
-| [08_Arrays_and_Strings](08_Arrays_and_Strings/QUESTIONS.md) | #15 (`c-8-15`) | 15. Read and print | [Link](https://teach.tom-cohen.com/courses/c-programming/arrays-strings/practice-arrays#c-8-15) |
-| [08_Arrays_and_Strings](08_Arrays_and_Strings/QUESTIONS.md) | #16 (`c-8-16`) | 16. Sum and average | [Link](https://teach.tom-cohen.com/courses/c-programming/arrays-strings/practice-arrays#c-8-16) |
-| [08_Arrays_and_Strings](08_Arrays_and_Strings/QUESTIONS.md) | #24 (`c-8-24`) | 24. Nondecreasing test | [Link](https://teach.tom-cohen.com/courses/c-programming/arrays-strings/practice-arrays#c-8-24) |
-| [08_Arrays_and_Strings](08_Arrays_and_Strings/QUESTIONS.md) | #25 (`c-8-25`) | 25. Longest positive run | [Link](https://teach.tom-cohen.com/courses/c-programming/arrays-strings/practice-arrays#c-8-25) |
-| [08_Arrays_and_Strings](08_Arrays_and_Strings/QUESTIONS.md) | #26 (`c-8-26`) | 26. Second distinct maximum | [Link](https://teach.tom-cohen.com/courses/c-programming/arrays-strings/practice-arrays#c-8-26) |
-| [08_Arrays_and_Strings](08_Arrays_and_Strings/QUESTIONS.md) | #27 (`c-8-27`) | 27. ADC range report | [Link](https://teach.tom-cohen.com/courses/c-programming/arrays-strings/practice-arrays#c-8-27) |
-| [08_Arrays_and_Strings](08_Arrays_and_Strings/QUESTIONS.md) | #28 (`c-8-28`) | 28. Minimum and maximum counts (lab experiment 17) | [Link](https://teach.tom-cohen.com/courses/c-programming/arrays-strings/practice-arrays#c-8-28) |
-| [08_Arrays_and_Strings](08_Arrays_and_Strings/QUESTIONS.md) | #29 (`c-8-29`) | 29. Ten-channel laboratory (lab experiment 10) | [Link](https://teach.tom-cohen.com/courses/c-programming/arrays-strings/practice-arrays#c-8-29) |
-| [08_Arrays_and_Strings](08_Arrays_and_Strings/QUESTIONS.md) | #30 (`c-8-30`) | 30. Boundary repair | [Link](https://teach.tom-cohen.com/courses/c-programming/arrays-strings/practice-arrays#c-8-30) |
-| [08_Arrays_and_Strings](08_Arrays_and_Strings/QUESTIONS.md) | #31 (`c-8-47`) | 47. Assignments with an index expression | [Link](https://teach.tom-cohen.com/courses/c-programming/arrays-strings/practice-arrays#c-8-47) |
-| [08_Arrays_and_Strings](08_Arrays_and_Strings/QUESTIONS.md) | #32 (`c-8-48`) | 48. The loop that visits every valid index | [Link](https://teach.tom-cohen.com/courses/c-programming/arrays-strings/practice-arrays#c-8-48) |
-| [08_Arrays_and_Strings](08_Arrays_and_Strings/QUESTIONS.md) | #33 (`c-8-49`) | 49. Temperature log | [Link](https://teach.tom-cohen.com/courses/c-programming/arrays-strings/practice-arrays#c-8-49) |
-| [08_Arrays_and_Strings](08_Arrays_and_Strings/QUESTIONS.md) | #34 (`c-8-50`) | 50. Count one value | [Link](https://teach.tom-cohen.com/courses/c-programming/arrays-strings/practice-arrays#c-8-50) |
-| [08_Arrays_and_Strings](08_Arrays_and_Strings/QUESTIONS.md) | #35 (`c-8-51`) | 51. Moving average of three samples | [Link](https://teach.tom-cohen.com/courses/c-programming/arrays-strings/practice-arrays#c-8-51) |
-| [08_Arrays_and_Strings](08_Arrays_and_Strings/QUESTIONS.md) | #36 (`c-8-52`) | 52. Battery cells: weakest, strongest and spread | [Link](https://teach.tom-cohen.com/courses/c-programming/arrays-strings/practice-arrays#c-8-52) |
-| [08_Arrays_and_Strings](08_Arrays_and_Strings/QUESTIONS.md) | #37 (`c-8-53`) | 53. Fault only when the spikes repeat | [Link](https://teach.tom-cohen.com/courses/c-programming/arrays-strings/practice-arrays#c-8-53) |
-| [08_Arrays_and_Strings](08_Arrays_and_Strings/QUESTIONS.md) | #38 (`c-8-54`) | 54. Check a maximum function an AI assistant drafted | [Link](https://teach.tom-cohen.com/courses/c-programming/arrays-strings/practice-arrays#c-8-54) |
-| [08_Arrays_and_Strings](08_Arrays_and_Strings/QUESTIONS.md) | #39 (`c-8-31`) | 31. String memory | [Link](https://teach.tom-cohen.com/courses/c-programming/arrays-strings/practice-strings#c-8-31) |
-| [08_Arrays_and_Strings](08_Arrays_and_Strings/QUESTIONS.md) | #40 (`c-8-32`) | 32. Capacity includes the terminator | [Link](https://teach.tom-cohen.com/courses/c-programming/arrays-strings/practice-strings#c-8-32) |
-| [08_Arrays_and_Strings](08_Arrays_and_Strings/QUESTIONS.md) | #41 (`c-8-33`) | 33. Reading a line | [Link](https://teach.tom-cohen.com/courses/c-programming/arrays-strings/practice-strings#c-8-33) |
-| [08_Arrays_and_Strings](08_Arrays_and_Strings/QUESTIONS.md) | #42 (`c-8-34`) | 34. String library map | [Link](https://teach.tom-cohen.com/courses/c-programming/arrays-strings/practice-strings#c-8-34) |
-| [08_Arrays_and_Strings](08_Arrays_and_Strings/QUESTIONS.md) | #47 (`c-8-39`) | 39. Adjacent-pair traversal | [Link](https://teach.tom-cohen.com/courses/c-programming/arrays-strings/practice-strings#c-8-39) |
-| [08_Arrays_and_Strings](08_Arrays_and_Strings/QUESTIONS.md) | #48 (`c-8-40`) | 40. Manual string length | [Link](https://teach.tom-cohen.com/courses/c-programming/arrays-strings/practice-strings#c-8-40) |
-| [08_Arrays_and_Strings](08_Arrays_and_Strings/QUESTIONS.md) | #49 (`c-8-41`) | 41. Character classification laboratory (lab experiment 16) | [Link](https://teach.tom-cohen.com/courses/c-programming/arrays-strings/practice-strings#c-8-41) |
-| [08_Arrays_and_Strings](08_Arrays_and_Strings/QUESTIONS.md) | #50 (`c-8-42`) | 42. Compare two strings | [Link](https://teach.tom-cohen.com/courses/c-programming/arrays-strings/practice-strings#c-8-42) |
-| [08_Arrays_and_Strings](08_Arrays_and_Strings/QUESTIONS.md) | #51 (`c-8-43`) | 43. Safe copy and append | [Link](https://teach.tom-cohen.com/courses/c-programming/arrays-strings/practice-strings#c-8-43) |
-| [08_Arrays_and_Strings](08_Arrays_and_Strings/QUESTIONS.md) | #52 (`c-8-44`) | 44. Palindrome by two indexes | [Link](https://teach.tom-cohen.com/courses/c-programming/arrays-strings/practice-strings#c-8-44) |
-| [08_Arrays_and_Strings](08_Arrays_and_Strings/QUESTIONS.md) | #53 (`c-8-45`) | 45. Linear search function | [Link](https://teach.tom-cohen.com/courses/c-programming/arrays-strings/practice-strings#c-8-45) |
-| [08_Arrays_and_Strings](08_Arrays_and_Strings/QUESTIONS.md) | #55 (`c-8-55`) | 55. Digits, length and capacity | [Link](https://teach.tom-cohen.com/courses/c-programming/arrays-strings/practice-strings#c-8-55) |
-| [08_Arrays_and_Strings](08_Arrays_and_Strings/QUESTIONS.md) | #56 (`c-8-56`) | 56. A command console | [Link](https://teach.tom-cohen.com/courses/c-programming/arrays-strings/practice-strings#c-8-56) |
-| [08_Arrays_and_Strings](08_Arrays_and_Strings/QUESTIONS.md) | #57 (`c-8-57`) | 57. A field from a GPS sentence | [Link](https://teach.tom-cohen.com/courses/c-programming/arrays-strings/practice-strings#c-8-57) |
-| [08_Arrays_and_Strings](08_Arrays_and_Strings/QUESTIONS.md) | #58 (`c-8-58`) | 58. Serial sensor report | [Link](https://teach.tom-cohen.com/courses/c-programming/arrays-strings/practice-strings#c-8-58) |
 | [09_2D_Arrays](09_2D_Arrays/QUESTIONS.md) | #1 (`c-9-01`) | 1. Rows and columns | [Link](https://teach.tom-cohen.com/courses/c-programming/two-d-arrays/practice-basic#c-9-01) |
 | [09_2D_Arrays](09_2D_Arrays/QUESTIONS.md) | #2 (`c-9-02`) | 2. Number of elements | [Link](https://teach.tom-cohen.com/courses/c-programming/two-d-arrays/practice-basic#c-9-02) |
 | [09_2D_Arrays](09_2D_Arrays/QUESTIONS.md) | #3 (`c-9-03`) | 3. Write the expression | [Link](https://teach.tom-cohen.com/courses/c-programming/two-d-arrays/practice-basic#c-9-03) |
