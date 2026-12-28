@@ -1,6 +1,6 @@
 # Unit 17 — C Lab: 18 Experiments — Questions & Exercises
 
-> Back to [Missing Solutions Report](../MISSING_SOLUTIONS_REPORT.md) | [Course Home](https://teach.tom-cohen.com/courses/c-programming)
+> [Course Home](https://teach.tom-cohen.com/courses/c-programming)
 
 **Source Page(s):**
 - [1. סכום, כמות וממוצע](https://teach.tom-cohen.com/courses/c-programming/lab-workshop/sum-count-average)
@@ -22,14 +22,11 @@
 - [17. ספירת מופעים של ערכי הקיצון](https://teach.tom-cohen.com/courses/c-programming/lab-workshop/count-array-extremes)
 - [18. קליטת רשומת תלמיד](https://teach.tom-cohen.com/courses/c-programming/lab-workshop/student-record)
 
-**Summary:** 18 questions | 0 solved | 18 missing
-
 ---
 
 ## 18 Lab Exam Experiments
 
 ### Experiment 1. סכום, כמות וממוצע `[lab]`
-**Solution:** ❌ Missing  
 **Source:** [lab-1](https://teach.tom-cohen.com/courses/c-programming/lab-workshop/sum-count-average)
 
 כתבו תוכנית בשפת C המבצעת את ההוראות הבאות.
@@ -59,7 +56,6 @@ Average: 5.50
 ```
 
 ### Experiment 2. מינימום ומקסימום `[lab]`
-**Solution:** ❌ Missing  
 **Source:** [lab-2](https://teach.tom-cohen.com/courses/c-programming/lab-workshop/minimum-and-maximum)
 
 כתבו תוכנית בשפת C המבצעת את ההוראות הבאות.
@@ -88,7 +84,6 @@ Minimum: 4
 ```
 
 ### Experiment 3. ערכים מעל ומתחת ל־50 `[lab]`
-**Solution:** ❌ Missing  
 **Source:** [lab-3](https://teach.tom-cohen.com/courses/c-programming/lab-workshop/above-and-below-50)
 
 כתבו תוכנית בשפת C המבצעת את ההוראות הבאות.
@@ -117,7 +112,6 @@ Below 50: 1
 ```
 
 ### Experiment 4. ממוצע ציונים וספירת ציונים גבוהים `[lab]`
-**Solution:** ❌ Missing  
 **Source:** [lab-4](https://teach.tom-cohen.com/courses/c-programming/lab-workshop/grade-average)
 
 כתבו תוכנית בשפת C המבצעת את ההוראות הבאות.
@@ -146,7 +140,6 @@ Above 90: 1
 ```
 
 ### Experiment 5. מבחן קבלה לנבחרת כדורסל `[lab]`
-**Solution:** ❌ Missing  
 **Source:** [lab-5](https://teach.tom-cohen.com/courses/c-programming/lab-workshop/basketball-tryout)
 
 כדי להתקבל לנבחרת בית הספר בכדורסל התבקשו התלמידים לעבור מבחן כושר, המבחן כולל 10 זריקות לסל ומניית מספר הפעמים שהתלמיד הצליח לקלוע.
@@ -183,7 +176,6 @@ Qualified: 1
 ```
 
 ### Experiment 6. תנאים ומספר תלת־ספרתי `[lab]`
-**Solution:** ❌ Missing  
 **Source:** [lab-6](https://teach.tom-cohen.com/courses/c-programming/lab-workshop/three-digit-decision)
 
 **קלט ובדיקה**
@@ -212,7 +204,6 @@ Tens digit: 4
 ```
 
 ### Experiment 7. סיווג תו `[lab]`
-**Solution:** ❌ Missing  
 **Source:** [lab-7](https://teach.tom-cohen.com/courses/c-programming/lab-workshop/classify-a-character)
 
 **קלט ופלט**
@@ -230,7 +221,6 @@ Space
 ```
 
 ### Experiment 8. מספר פלינדרומי `[lab]`
-**Solution:** ❌ Missing  
 **Source:** [lab-8](https://teach.tom-cohen.com/courses/c-programming/lab-workshop/palindrome-number)
 
 **קלט**
@@ -258,7 +248,6 @@ Palindrome.
 ```
 
 ### Experiment 9. היפוך ושכפול ספרות `[lab]`
-**Solution:** ❌ Missing  
 **Source:** [lab-9](https://teach.tom-cohen.com/courses/c-programming/lab-workshop/reverse-and-repeat-digits)
 
 **קלט ופלט**
@@ -289,7 +278,6 @@ Palindrome.
 ```
 
 ### Experiment 10. סטטיסטיקה לעשרה מספרים במערך `[lab]`
-**Solution:** ❌ Missing  
 **Source:** [lab-10](https://teach.tom-cohen.com/courses/c-programming/lab-workshop/array-statistics)
 
 **קלט**
@@ -322,7 +310,6 @@ Minimum: 1
 ```
 
 ### Experiment 11. השוואת שני האלכסונים `[lab]`
-**Solution:** ❌ Missing  
 **Source:** [lab-11](https://teach.tom-cohen.com/courses/c-programming/lab-workshop/compare-matrix-diagonals)
 
 **הגדרת המערך**
@@ -357,7 +344,6 @@ Diagonals are equal.
 ```
 
 ### Experiment 12. כתיבה וקריאה של קובץ טקסט וחישוב ממוצע `[lab]`
-**Solution:** ❌ Missing  
 **Source:** [lab-12](https://teach.tom-cohen.com/courses/c-programming/lab-workshop/file-average)
 
 כתבו תוכנית שפותחת קובץ טקסט בשם `text.txt`.
@@ -385,7 +371,6 @@ Average: 11.00
 ```
 
 ### Experiment 13. החלפת שני מספרים בעזרת מצביעים `[lab]`
-**Solution:** ❌ Missing  
 **Source:** [lab-13](https://teach.tom-cohen.com/courses/c-programming/lab-workshop/swap-with-pointers)
 
 **הפונקציה**
@@ -406,7 +391,6 @@ After: 9 4
 ```
 
 ### Experiment 14. נקודות באותו רביע `[lab]`
-**Solution:** ❌ Missing  
 **Source:** [lab-14](https://teach.tom-cohen.com/courses/c-programming/lab-workshop/points-in-same-quadrant)
 
 **הגדרה וקלט**
@@ -435,7 +419,6 @@ Same quadrant.
 ```
 
 ### Experiment 15. מיון עשרה מספרים בסדר עולה ויורד `[lab]`
-**Solution:** ❌ Missing  
 **Source:** [lab-15](https://teach.tom-cohen.com/courses/c-programming/lab-workshop/sort-both-directions)
 
 **קלט**
@@ -466,7 +449,6 @@ Descending: 9 8 7 6 4 4 2 1 0 -3
 ```
 
 ### Experiment 16. ספירת סוגי תווים בשורה `[lab]`
-**Solution:** ❌ Missing  
 **Source:** [lab-16](https://teach.tom-cohen.com/courses/c-programming/lab-workshop/count-character-types)
 
 **קלט**
@@ -504,7 +486,6 @@ Other: 3
 ```
 
 ### Experiment 17. ספירת מופעים של ערכי הקיצון `[lab]`
-**Solution:** ❌ Missing  
 **Source:** [lab-17](https://teach.tom-cohen.com/courses/c-programming/lab-workshop/count-array-extremes)
 
 כתבו תוכנית שתבצע את הפעולות הבאות.
@@ -536,7 +517,6 @@ Average: 4.154
 ```
 
 ### Experiment 18. קליטת רשומת תלמיד `[lab]`
-**Solution:** ❌ Missing  
 **Source:** [lab-18](https://teach.tom-cohen.com/courses/c-programming/lab-workshop/student-record)
 
 **הקוד הנתון**

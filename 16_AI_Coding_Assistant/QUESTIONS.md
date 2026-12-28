@@ -1,18 +1,15 @@
 # Unit 16 — AI Coding Assistant — Questions & Exercises
 
-> Back to [Missing Solutions Report](../MISSING_SOLUTIONS_REPORT.md) | [Course Home](https://teach.tom-cohen.com/courses/c-programming)
+> [Course Home](https://teach.tom-cohen.com/courses/c-programming)
 
 **Source Page(s):**
 - [תרגול: עוזרי AI ובדיקת קוד](https://teach.tom-cohen.com/courses/c-programming/ai-assistant/practice)
-
-**Summary:** 18 questions | 0 solved | 18 missing
 
 ---
 
 ## Basic
 
 ### What is missing from the request `[basic]`
-**Solution:** ❌ Missing  
 **Source:** [c-u16-01](https://teach.tom-cohen.com/courses/c-programming/ai-assistant/practice#c-u16-01)
 
 A technician asks an assistant: "Write a C function that finds the minimum temperature in an array." List five facts the function needs that this request does not give.
@@ -21,13 +18,11 @@ A technician asks an assistant: "Write a C function that finds the minimum tempe
 > Think about types, the length, an empty array and special values.
 
 ### Specification for a motor limit `[basic]`
-**Solution:** ❌ Missing  
 **Source:** [c-u16-02](https://teach.tom-cohen.com/courses/c-programming/ai-assistant/practice#c-u16-02)
 
 A motor command must stay between 0 and 100. Write a specification for a function `clamp` with these parts: purpose, prototype, limits, special cases, and five examples with expected results. Then write the function and test it.
 
 ### The door that is always open `[basic]`
-**Solution:** ❌ Missing  
 **Source:** [c-u16-03](https://teach.tom-cohen.com/courses/c-programming/ai-assistant/practice#c-u16-03)
 
 The compiler gives one warning for this program. Which line is it, what does the program print, and what is the fix?
@@ -47,7 +42,6 @@ int main(void) {
 ```
 
 ### Two values, one address `[basic]`
-**Solution:** ❌ Missing  
 **Source:** [c-u16-04](https://teach.tom-cohen.com/courses/c-programming/ai-assistant/practice#c-u16-04)
 
 The user types `3 21.5`. Find the mistake and write the complete corrected program, including a check that both values were read.
@@ -65,7 +59,6 @@ int main(void) {
 ```
 
 ### Boiling water at 0 degrees `[basic]`
-**Solution:** ❌ Missing  
 **Source:** [c-u16-05](https://teach.tom-cohen.com/courses/c-programming/ai-assistant/practice#c-u16-05)
 
 An assistant is asked for a function that converts Fahrenheit to Celsius. The test shows that 212 F gives 0.0 C. Explain the result and correct the program.
@@ -88,7 +81,6 @@ int main(void) {
 > Calculate `5 / 9` the way C does.
 
 ### Which check finds it `[basic]`
-**Solution:** ❌ Missing  
 **Source:** [c-u16-06](https://teach.tom-cohen.com/courses/c-programming/ai-assistant/practice#c-u16-06)
 
 For each mistake, name the check that is most likely to find it first: compiler warnings, a test table, or a sanitizer.
@@ -104,7 +96,6 @@ For each mistake, name the check that is most likely to find it first: compiler 
 ## Advanced
 
 ### Design a table for a grade function `[advanced]`
-**Solution:** ❌ Missing  
 **Source:** [c-u16-07](https://teach.tom-cohen.com/courses/c-programming/ai-assistant/practice#c-u16-07)
 
 The specification says: 90 to 100 is `'A'`, 55 to 89 is `'P'`, 0 to 54 is `'F'`, anything else is `'?'`. Choose eight test inputs, then find the mistakes in this function.
@@ -121,7 +112,6 @@ char grade(int g) {
 > Each range has two edges. Test on both sides of every edge.
 
 ### A sum that is right today `[advanced]`
-**Solution:** ❌ Missing  
 **Source:** [c-u16-08](https://teach.tom-cohen.com/courses/c-programming/ai-assistant/practice#c-u16-08)
 
 This program printed `sum = 20` on our PC, and $4 + 7 + 9 = 20$. Why must it still be fixed?
@@ -141,7 +131,6 @@ int main(void) {
 ```
 
 ### One byte too few `[advanced]`
-**Solution:** ❌ Missing  
 **Source:** [c-u16-09](https://teach.tom-cohen.com/courses/c-programming/ai-assistant/practice#c-u16-09)
 
 `copyName` returns a copy of a string. It prints `pump-2` correctly. The sanitizer reports `heap-buffer-overflow`, `WRITE of size 7`, just after a `6-byte region`. Explain the numbers 6 and 7 and fix the program.
@@ -166,7 +155,6 @@ int main(void) {
 ```
 
 ### A loop that cannot end `[advanced]`
-**Solution:** ❌ Missing  
 **Source:** [c-u16-10](https://teach.tom-cohen.com/courses/c-programming/ai-assistant/practice#c-u16-10)
 
 The program should print an array backwards. The compiler says: `comparison of unsigned expression in '>= 0' is always true`. Explain the message and fix the program.
@@ -185,7 +173,6 @@ int main(void) {
 ```
 
 ### A string that is gone `[advanced]`
-**Solution:** ❌ Missing  
 **Source:** [c-u16-11](https://teach.tom-cohen.com/courses/c-programming/ai-assistant/practice#c-u16-11)
 
 An assistant wrote `label` to build a sensor name. The compiler warns: `function returns address of local variable`. Explain, and correct the design.
@@ -210,7 +197,6 @@ int main(void) {
 > Who should own the array: `label` or `main`?
 
 ### The middle of two large numbers `[advanced]`
-**Solution:** ❌ Missing  
 **Source:** [c-u16-12](https://teach.tom-cohen.com/courses/c-programming/ai-assistant/practice#c-u16-12)
 
 A binary search uses `middle`. It works for small values. For 2000000000 and 2100000000 it prints -97483648. Explain the result and fix the function without a larger type.
@@ -230,7 +216,6 @@ int main(void) {
 ```
 
 ### The command that is never recognised `[advanced]`
-**Solution:** ❌ Missing  
 **Source:** [c-u16-13](https://teach.tom-cohen.com/courses/c-programming/ai-assistant/practice#c-u16-13)
 
 The user types `start` and presses Enter. The program prints `unknown command`. Find the reason and fix it.
@@ -257,7 +242,6 @@ int main(void) {
 > Print the string between two brackets: `printf("[%s]\n", cmd);`
 
 ### Correct result, lost memory `[advanced]`
-**Solution:** ❌ Missing  
 **Source:** [c-u16-14](https://teach.tom-cohen.com/courses/c-programming/ai-assistant/practice#c-u16-14)
 
 `sumFirst(100)` returns 5050, which is correct. The sanitizer on Linux reports `400 byte(s) leaked in 1 allocation(s)`. Explain the 400 and correct the program. Then say whether the function needs `malloc` at all.
@@ -290,7 +274,6 @@ int main(void) {
 ## Challenge
 
 ### A function that exists on one computer only `[challenge]`
-**Solution:** ❌ Missing  
 **Source:** [c-u16-15](https://teach.tom-cohen.com/courses/c-programming/ai-assistant/practice#c-u16-15)
 
 This program was suggested for "reverse a string in C". It worked on Windows and printed `CBA`. On Linux the build failed with `undefined reference to 'strrev'`. Explain why, and write a standard C function `reverse` with a test for lengths 0, 1, 3 and 4.
@@ -308,7 +291,6 @@ int main(void) {
 ```
 
 ### Three mistakes in one program `[challenge]`
-**Solution:** ❌ Missing  
 **Source:** [c-u16-16](https://teach.tom-cohen.com/courses/c-programming/ai-assistant/practice#c-u16-16)
 
 `shift.txt` holds up to 10 readings. The program should print their average with two decimals. For a file with `21 22 24 26` it prints 23.00, and the correct average is 23.25. Find that mistake and at least two more, and write the complete corrected program.
@@ -336,7 +318,6 @@ int main(void) {
 > Try a missing file, an empty file, and a file with 12 numbers.
 
 ### The second largest value `[challenge]`
-**Solution:** ❌ Missing  
 **Source:** [c-u16-17](https://teach.tom-cohen.com/courses/c-programming/ai-assistant/practice#c-u16-17)
 
 For the arrays `{3, 8, 5}`, `{8, 3, 5}` and `{8, 8, 5}` this function should return 5 each time. It prints `5 8 8`. Find the cause, write a specification that also covers `{8, 8, 8}`, and write a correct function.
@@ -368,7 +349,6 @@ int main(void) {
 > What is `second` when the largest value comes first?
 
 ### Compare with a function you trust `[challenge]`
-**Solution:** ❌ Missing  
 **Source:** [c-u16-18](https://teach.tom-cohen.com/courses/c-programming/ai-assistant/practice#c-u16-18)
 
 You receive a new sorting function. Write a program that creates 1000 random lists of 0 to 8 values, sorts each one with the new function and with `qsort`, and counts the lists where the results differ. Use it on this function:

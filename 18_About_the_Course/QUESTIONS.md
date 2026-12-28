@@ -1,12 +1,10 @@
 # Unit 18 — About the Course — Questions & Exercises
 
-> Back to [Missing Solutions Report](../MISSING_SOLUTIONS_REPORT.md) | [Course Home](https://teach.tom-cohen.com/courses/c-programming)
+> [Course Home](https://teach.tom-cohen.com/courses/c-programming)
 
 **Source Page(s):**
 - [סילבוס, בחינות וציונים](https://teach.tom-cohen.com/courses/c-programming/course-info/syllabus)
 - [ניסויי המעבדה](https://teach.tom-cohen.com/courses/c-programming/course-info/lab-experiments)
-
-**Summary:** 0 questions | 0 solved | 0 missing
 
 ---
 
